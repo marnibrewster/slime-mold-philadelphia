@@ -76,6 +76,19 @@ for (const feature of rivers.features) {
 
 ctx.fill(riverPath);
 ctx.stroke(riverPath);
+// Roughly Market St Bridge (which is not currently open to motor vehicles!), extended a little onto each bank
+const bridgeWest = project(-75.186, 39.9551);
+const bridgeEast = project(-75.175, 39.9537);
+const bridgePath = new Path2D();
+bridgePath.moveTo(bridgeWest.x, bridgeWest.y);
+bridgePath.lineTo(bridgeEast.x, bridgeEast.y);
+
+ctx.globalCompositeOperation = 'destination-out'; // drawing now erases
+ctx.lineWidth = 3;
+ctx.stroke(bridgePath);
+ctx.globalCompositeOperation = 'source-over'; // back to normal
+ctx.lineWidth = 1;
+
 const riverPixels = ctx.getImageData(0, 0, width, height).data;
 
 const land = new Uint32Array(width * height);
@@ -116,11 +129,24 @@ const scentStrength = 1;
 const scentRange = 40;
 const scent = new Float32Array(width * height);
 
-for (let y = 0; y < height; y++) {
-  for (let x = 0; x < width; x++) {
-    for (const food of foods) {
-      const distance = Math.hypot(x - food.x, y - food.y);
-      scent[y * width + x] += scentStrength * Math.exp(-distance / scentRange);
+// a stand-in for West Philly: roughly 52nd & Market
+const west = project(-75.2247, 39.96);
+foods.push({ x: Math.round(west.x), y: Math.round(west.y) });
+
+for (const food of foods) {  
+  const distance = new Int32Array(width * height).fill(-1); // -1 = not reached yet
+  const start = food.y * width + food.x;
+  distance[start] = 0;
+  const queue = [start];
+
+  for (const i of queue) { // the queue grows while we walk it
+    scent[i] += scentStrength * Math.exp(-distance[i] / scentRange);
+
+    for (const next of [i - 1, i + 1, i - width, i + width]) {
+      if (land[next] === 1 && distance[next] === -1) {
+        distance[next] = distance[i] + 1;
+        queue.push(next);
+      }
     }
   }
 }
@@ -244,6 +270,9 @@ function loop() {
   if (ctx) {
     ctx.fillStyle = '#1e40af';
     ctx.fill(riverPath);
+    ctx.strokeStyle = '#f59e0b';
+    ctx.stroke(bridgePath);
+    ctx.strokeStyle = '#10b981';
     ctx.stroke(cityPath);
   
     ctx.fillStyle = 'hotpink';

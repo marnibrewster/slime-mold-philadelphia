@@ -35,7 +35,9 @@ One line each, newest at the bottom of each section.
 - 2026-12-26: Walls are now the edge of the land, not the canvas: `land` holds 1 or 0 per pixel. Agents start and stay on land, feelers read -1 off it, and `diffuse()` keeps the trail at 0 there (this fixes the 2026-12-25 leak).
 - 2026-12-26: The city is about a quarter of the canvas, so 2,000 agents are packed closer than before and the lines are thicker. Runs on the map can't be compared directly with the blank-canvas runs.
 - 2026-12-26: Food is drawn as pink squares, since a trail with no food looks the same as one with food.
-- 2026-12-26: Open: should scent cross water? `scent` uses straight-line distance, so agents may smell food across a river they can't cross. West Philly's line runs along the river, which fits, but hasn't been tested.
+- 2026-12-26: Scent doesn't cross water: its distance is now measured over land with a flood fill from each food, not in a straight line. This matches the dish, where the smell would travel through the agar. Diagonals count as two steps, so scent spreads in a diamond, not a circle.
+- 2026-12-26: The first bridge doesn't hold. West Philly linked to a food across the river in 3 of 5 scratch runs after 900 steps, 1 of 5 after 3,600 and 0 of 5 after 7,200 (bridge 3 or 5 pixels wide). My own runs on screen did the same: connected early, then not.
+- 2026-12-26: Next model: Tero's flow model, because flow between foods is a reason to keep a link. Show it beside the agent model on the same map: one wanders, the other connects (the second half is a guess until it's built).
 
 ### MAP
 
@@ -49,6 +51,7 @@ One line each, newest at the bottom of each section.
 - 2026-12-26: Projection: longitude × cos(middle latitude), one scale for both directions, latitude flipped because canvas y points down. One pixel is about 107 meters on the 400×300 canvas.
 - 2026-12-26: Outline and river shapes are City of Philadelphia public data (`services.arcgis.com/fLeGjb7u4uXqeF9q`): `City_Limits` (layer 0) and `Hydrographic_Features_Poly` (layer 1, `creek_name` Schuylkill River or Delaware River, `muni` Philadelphia city). Credit the city on the page.
 - 2026-12-26: Rivers get a 1-pixel stroke on top of their fill. The Schuylkill is barely wider than a pixel, and without the stroke there were diagonal gaps to slip through. In a separate check, the stroke split the land into two pieces, east and west. Rivers are drawn slightly wide as a result.
+- 2026-12-26: A bridge is a strip erased from the river before its pixels are read, so it becomes land. One so far, roughly the Market Street Bridge, 3 pixels wide (over 300 meters, far wider than the real one). It isn't open to motor vehicles right now, which is one more thing to weigh in deciding which bridges count.
 - 2026-12-26: Put it online once it has the map, a title and label saying it's a model, and a layout that works on a phone. WebGPU can come after.
 
 ### ORGANISM
