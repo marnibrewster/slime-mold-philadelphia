@@ -85,7 +85,7 @@ One line each, newest at the bottom of each section.
 - 2026-12-29: Hints say "Tap" when the main pointer is a finger and "Click" otherwise (`.tap` and `.click` in `style.css`).
 - 2026-12-29: Two sliders are left: how much slime mold, and speed. How far it senses (12 cells) and how many paths it keeps (`sharpness`, 0.6) are fixed now, because no name made them clear.
 - 2026-12-29: Bridge bars are drawn to scale, with a percentage: all the open bridges together make 100% of the slime mold crossing the river.
-- 2026-12-29: "Change the paths" is now three sections that fold, all open at first: Food controls, Bridge control and Slime controls (this replaces the bridge list starting folded). Pause and Start over sit above them, so they're always in reach.
+- 2026-12-29: "Change the paths" is now three sections that fold, all open at first: Food controls, Bridge controls and Slime controls (this replaces the bridge list starting folded). Pause and Start over sit above them, so they're always in reach.
 - 2026-12-29: Map layers, food and bridges each start with the same "Select all" checkbox: checked for all, a dash for some, empty for none. It replaces "Remove all" and "Close all".
 - 2026-12-29: "SEPTA rail lines" in the legend is a checkbox for all three kinds of line at once.
 - 2026-12-29: Every Indego station inside the city is its own food now (330), replacing the 86 groups: the groups hid what the set was. The main paths show after about half a minute on my Mac; settling fully takes several minutes. All sets together are 492 foods. Not tried on a phone.
