@@ -1,25 +1,11 @@
-import cityLimits from '../city-limits.json';
 import rivers from '../rivers.json';
-import { bridges } from './bridges';
+import { bridgeLines, cityRings, FIRST_BRIDGE, height, LAND, project, STREET, WATER, width, type LonLat } from './geo';
 import streetData from './streets.json';
 
-export type LonLat = [number, number];
-
-// All of Philadelphia, with a little room around it.
-const west = -75.285;
-const east = -74.951;
-const south = 39.863;
-const north = 40.142;
-
-export const height = 2736;
-const lonShrink = Math.cos((((south + north) / 2) * Math.PI) / 180);
-const scale = height / (north - south); // cells per degree of latitude (a cell is about 11 meters)
-export const width = Math.round((east - west) * lonShrink * scale);
-
-export function project([lon, lat]: LonLat) {
-  return { x: (lon - west) * lonShrink * scale, y: (north - lat) * scale };
-}
-
+/**
+ * THE GRID: what every cell of the map is. Working this out takes a while, so only
+ * the worker imports this file.
+ */
 function toPath(rings: number[][][]) {
   const path = new Path2D();
   for (const ring of rings) {
@@ -33,15 +19,7 @@ function toPath(rings: number[][][]) {
   return path;
 }
 
-const cityRings = cityLimits.features[0].geometry.coordinates;
 const cityPath = toPath(cityRings);
-/** The same outline as SVG path text, for the overlay. */
-export const cityPathData = cityRings
-  .map((ring) => {
-    const points = ring.map(([lon, lat]) => project([lon, lat]));
-    return `M${points.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join('L')}Z`;
-  })
-  .join('');
 const riverPath = toPath(rivers.features.flatMap((f) => f.geometry.coordinates));
 
 // Draw something in black, then read back which cells it covered. For something
@@ -58,21 +36,6 @@ function rasterize(
   for (let i = 0; i < covered.length; i++) covered[i] = pixels[i * 4 + 3] > 127 ? 1 : 0;
   return covered;
 }
-
-// Each bridge as a line on the map, reaching a little onto both banks.
-const overlap = 6;
-export const bridgeLines = bridges.map((bridge) => {
-  const a = project(bridge.west);
-  const b = project(bridge.east);
-  const length = Math.hypot(b.x - a.x, b.y - a.y);
-  const ux = ((b.x - a.x) / length) * overlap;
-  const uy = ((b.y - a.y) / length) * overlap;
-  return { x1: a.x - ux, y1: a.y - uy, x2: b.x + ux, y2: b.y + uy };
-});
-
-export const WALL = 0;
-export const STREET = 1;
-export const FIRST_BRIDGE = 2; // bridge number n is stored as FIRST_BRIDGE + n
 
 const city = rasterize((ctx) => {
   ctx.fill(cityPath);
@@ -103,27 +66,6 @@ const streets = rasterize((ctx) => {
   }
   ctx.stroke();
 });
-
-/** The nearest point on a street, or null if there's none close by. */
-export function nearestStreet(x: number, y: number, farthest = 40) {
-  let best: { x: number; y: number } | null = null;
-  let bestDistance = farthest;
-  for (let cy = Math.max(1, Math.floor(y - farthest)); cy < Math.min(height - 1, y + farthest); cy++) {
-    for (let cx = Math.max(1, Math.floor(x - farthest)); cx < Math.min(width - 1, x + farthest); cx++) {
-      const i = cy * width + cx;
-      if (!streets[i] || !city[i] || water[i]) continue;
-      const distance = Math.hypot(cx - x, cy - y);
-      if (distance < bestDistance) {
-        bestDistance = distance;
-        best = { x: cx, y: cy };
-      }
-    }
-  }
-  return best;
-}
-
-/** For drawing only: 0 outside the city, 1 land, 2 water. */
-export const ground = Uint32Array.from(city, (inside, i) => (water[i] ? 2 : inside));
 
 const bridgeWidth = 7; // about 80 meters: wider than real, so there's room to cross
 const bridgeCells = bridgeLines.map((line) => {
@@ -160,40 +102,15 @@ export function bridgeAt(x: number, y: number): number | null | 'blocked' {
   return city[i] ? null : 'blocked';
 }
 
-/** One number per cell: wall (water and city blocks), street, or which open bridge it belongs to. */
-export function buildCells(open: boolean[]) {
-  const cells = new Uint32Array(width * height);
-  for (let i = 0; i < cells.length; i++) cells[i] = streets[i] && city[i] && !water[i] ? STREET : WALL;
-  bridgeCells.forEach((list, n) => {
-    if (open[n]) for (const i of list) cells[i] = FIRST_BRIDGE + n;
-  });
-  // The border is always wall, so nothing has to check for the edge of the map.
-  for (let x = 0; x < width; x++) cells[x] = cells[(height - 1) * width + x] = WALL;
-  for (let y = 0; y < height; y++) cells[y * width] = cells[y * width + width - 1] = WALL;
-  return cells;
+/** Every cell as one byte: street, bridge or wall, and land or water. See geo.ts. */
+export const cells = new Uint8Array(Math.ceil((width * height) / 4) * 4); // the GPU reads it four cells at a time
+for (let i = 0; i < width * height; i++) {
+  if (water[i]) cells[i] = WATER;
+  else if (city[i]) cells[i] = streets[i] ? LAND + STREET : LAND;
 }
-
-/** Every cell that can ever hold slime mold: all the streets, and all the bridges, open or not. */
-export function growingCells() {
-  const list: number[] = [];
-  buildCells(bridges.map(() => true)).forEach((cell, i) => {
-    if (cell !== WALL) list.push(i);
-  });
-  return Uint32Array.from(list);
-}
-
-/** 1 in the cells that count as food, 0 everywhere else. */
-export function buildFood(foods: { x: number; y: number }[], radius: number) {
-  const food = new Uint32Array(width * height);
-  for (const { x, y } of foods) {
-    for (let dy = -radius; dy <= radius; dy++) {
-      for (let dx = -radius; dx <= radius; dx++) {
-        const cx = Math.round(x) + dx;
-        const cy = Math.round(y) + dy;
-        if (dx * dx + dy * dy > radius * radius) continue;
-        if (cx > 0 && cx < width - 1 && cy > 0 && cy < height - 1) food[cy * width + cx] = 1;
-      }
-    }
-  }
-  return food;
-}
+bridgeCells.forEach((list, n) => {
+  for (const i of list) cells[i] = WATER + FIRST_BRIDGE + n;
+});
+// The border is always wall, so nothing has to check for the edge of the map.
+for (let x = 0; x < width; x++) cells[x] = cells[(height - 1) * width + x] = 0;
+for (let y = 0; y < height; y++) cells[y * width] = cells[y * width + width - 1] = 0;

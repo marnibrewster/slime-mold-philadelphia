@@ -1,4 +1,4 @@
-import type { LonLat } from './map';
+import type { LonLat } from './geo';
 
 // STAND-INS. What the food represents is still an open decision (see NOTES.md).
 // These are places picked by hand, at approximate positions, spread over the

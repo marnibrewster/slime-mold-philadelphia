@@ -1,4 +1,4 @@
-import type { LonLat } from './map';
+import type { LonLat } from './geo';
 
 export type Bridge = { name: string; west: LonLat; east: LonLat };
 

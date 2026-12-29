@@ -71,6 +71,9 @@ One line each, newest at the bottom of each section.
 - 2026-12-29: The info section can be minimized at any width, and the bridge list on its own. When the info is minimized, a small card stays in the corner with the title and "A model, not real routes", so the label never disappears.
 - 2026-12-29: Highways (I-76, I-95, I-676, Woodhaven Road, Betsy Ross Bridge; `Street_Centerline` class 1) are drawn as faint lines for orientation only. The slime mold can't grow on them: on a flat map they'd seem to connect to every street they pass over.
 - 2026-12-29: The page explains itself: two sentences on slime mold at the top, a key, a note that the food was placed by hand, and a folded "About this" with how it works, its limits, and links to Tero (2010) and Jones (2010). It says "a simplified mix" of the two, not a reproduction of either.
+- 2026-12-29: Live at `https://slime-mold.marnibrewster.com` ("no one knows physarum"). Cloudflare Pages, connected to this repo: every push to `main` updates it. No `www` version.
+- 2026-12-29: The first live version felt very slow (Lighthouse: 8 seconds of main-thread work). Now the worker builds the map and holds the street file, so the page only downloads about 65 KB (compressed) before it responds, down from about 520. The simulation goes by the clock instead of by frames (a 120 Hz screen ran it twice as fast), rests while the map is dragged, slows down once the network settles, and uses fewer agents on a device that can't keep up. GPU work per second is about a quarter of what it was. This replaces the 200,000 agents above: now 120,000, each leaving a stronger trail.
+- 2026-12-29: Frame rates measured while the browser pane is hidden mean nothing: even an empty GPU canvas ran at 10 a second.
 
 ### ORGANISM
 

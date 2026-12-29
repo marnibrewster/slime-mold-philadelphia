@@ -1,5 +1,6 @@
 import { bridges } from './bridges';
-import { bridgeAt, height, project, streetLines, WALL, width, type LonLat } from './map';
+import { height, KIND, project, width, type LonLat, type Point } from './geo';
+import { bridgeAt, cells, streetLines } from './map';
 
 /**
  * WHICH STREETS DOES IT KEEP? Tero's idea, on the street grid. Every block is a
@@ -7,7 +8,6 @@ import { bridgeAt, height, project, streetLines, WALL, width, type LonLat } from
  * Tubes that carry flow get thicker, thick tubes carry more, and the rest wither.
  * What's left is the network. The agents in agents.wgsl then follow it.
  */
-type Point = { x: number; y: number };
 
 // ---- The streets as a graph: corners, joined by blocks ----
 const corners: Point[] = [];
@@ -202,12 +202,12 @@ export function createNetwork() {
     },
 
     /** The network as a smell the agents can follow: 0 to 255 in every cell (small numbers, quick to send). */
-    paint(cells: Uint32Array) {
-      const smell = new Uint8Array(Math.ceil(cells.length / 4) * 4); // the GPU reads it four cells at a time
+    paint() {
+      const smell = new Uint8Array(cells.length);
       for (let e = 0; e < blockCount; e++) {
         const level = Math.round(255 * Math.min(1, Math.sqrt(Math.sqrt(strength[e]) * 1.5)));
         if (!usable[e] || level < 13) continue;
-        for (const i of cellsOf(e)) if (cells[i] !== WALL && smell[i] < level) smell[i] = level;
+        for (const i of cellsOf(e)) if (cells[i] & KIND && smell[i] < level) smell[i] = level;
       }
       return smell;
     },

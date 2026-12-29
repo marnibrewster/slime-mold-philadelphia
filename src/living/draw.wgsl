@@ -3,7 +3,6 @@
 @group(0) @binding(0) var<uniform> s: Settings;
 @group(0) @binding(1) var<storage, read> trail: array<f32>;
 @group(0) @binding(2) var<storage, read> cells: array<u32>;
-@group(0) @binding(3) var<storage, read> ground: array<u32>; // 0 outside the city, 1 land, 2 water
 
 @vertex
 fn corner(@builtin(vertex_index) i: u32) -> @builtin(position) vec4f {
@@ -18,9 +17,10 @@ const outside = vec3f(0.035, 0.047, 0.051);
 fn look(x: i32, y: i32) -> vec4f {
   if (x < 0 || y < 0 || x >= i32(s.width) || y >= i32(s.height)) { return vec4f(outside, 0.0); }
   let i = u32(y) * s.width + u32(x);
-  if (cells[i] >= 1u) { return vec4f(0.125, 0.155, 0.153, trail[i]); }   // street or open bridge
-  if (ground[i] == 1u) { return vec4f(0.063, 0.082, 0.082, 0.0); }       // land
-  if (ground[i] == 2u) { return vec4f(0.071, 0.145, 0.196, 0.0); }       // water
+  let cell = cellByte(i);
+  if (kindOf(cell) >= 1u) { return vec4f(0.125, 0.155, 0.153, trail[i]); }   // street or open bridge
+  if ((cell & 64u) != 0u) { return vec4f(0.063, 0.082, 0.082, 0.0); }       // land
+  if ((cell & 128u) != 0u) { return vec4f(0.071, 0.145, 0.196, 0.0); }       // water
   return vec4f(outside, 0.0);
 }
 

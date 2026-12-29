@@ -7,7 +7,7 @@ struct Agent { x: f32, y: f32, heading: f32, unused: f32 }
 @group(0) @binding(1) var<storage, read_write> agents: array<Agent>;
 @group(0) @binding(2) var<storage, read> trail: array<f32>;
 @group(0) @binding(3) var<storage, read> scent: array<u32>; // how much flow each street carries (network.ts)
-@group(0) @binding(4) var<storage, read> cells: array<u32>; // 0 wall, 1 street, 2+ a bridge
+@group(0) @binding(4) var<storage, read> cells: array<u32>; // see settings.wgsl
 // "atomic" lets many agents add to the same cell at once without losing any.
 @group(0) @binding(5) var<storage, read_write> deposits: array<atomic<u32>>;
 @group(0) @binding(6) var<storage, read> streetCells: array<u32>; // every cell that can hold slime mold
@@ -32,7 +32,7 @@ fn random(seed: u32) -> f32 {
 fn sense(a: Agent, offset: f32) -> f32 {
   let angle = a.heading + offset;
   let i = cellAt(a.x + cos(angle) * s.sensorDistance, a.y + sin(angle) * s.sensorDistance);
-  if (cells[i] == 0u) { return -1.0; }
+  if (kindAt(i) == 0u) { return -1.0; }
   // Past a certain strength a trail smells no stronger. Without this limit the
   // busiest line takes every agent.
   // And a trail only counts on a street that carries flow; elsewhere an agent just explores.
@@ -51,11 +51,12 @@ fn step(@builtin(global_invocation_id) id: vec3u) {
   // (one that lands on another closed bridge simply tries again on the next step).
   // Agents on a busy street mostly stay; the ones exploring empty streets restart sooner.
   let restart = mix(s.regrowth * 5.0, s.regrowth * 0.2, smoothstep(0.0, 0.4, scentAt(cellAt(a.x, a.y))));
-  if (cells[cellAt(a.x, a.y)] == 0u || random(seed + 2u) < restart) {
+  if (kindAt(cellAt(a.x, a.y)) == 0u || random(seed + 2u) < restart) {
     let count = arrayLength(&streetCells);
     let i = streetCells[min(u32(random(seed) * f32(count)), count - 1u)];
     a.x = f32(i % s.width) + 0.5;
     a.y = f32(i / s.width) + 0.5;
+    a.heading = random(seed + 3u) * 6.2831853;
     agents[id.x] = a;
     return;
   }
@@ -78,14 +79,14 @@ fn step(@builtin(global_invocation_id) id: vec3u) {
   // move, unless there's a wall
   let nextX = a.x + cos(a.heading) * s.speed;
   let nextY = a.y + sin(a.heading) * s.speed;
-  if (cells[cellAt(nextX, nextY)] == 0u) {
+  if (kindAt(cellAt(nextX, nextY)) == 0u) {
     // Turn to the nearest direction that's open, trying one side and then the other,
     // a little wider each time. This is how an agent follows a street or takes a corner.
     let side = select(-1.0, 1.0, random(seed + 1u) < 0.5);
     for (var k = 1u; k <= 16u; k++) {
       let swing = f32((k + 1u) / 2u) * 0.3926991 * select(side, -side, k % 2u == 0u);
       let angle = a.heading + swing;
-      if (cells[cellAt(a.x + cos(angle) * s.speed * 2.0, a.y + sin(angle) * s.speed * 2.0)] != 0u) {
+      if (kindAt(cellAt(a.x + cos(angle) * s.speed * 2.0, a.y + sin(angle) * s.speed * 2.0)) != 0u) {
         a.heading = angle;
         break;
       }

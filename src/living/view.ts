@@ -1,4 +1,4 @@
-import { height, width } from './map';
+import { height, width } from './geo';
 
 /**
  * WHICH PART OF THE MAP IS ON SCREEN. Zooming only changes the picture: the slime
@@ -8,7 +8,10 @@ const closest = 0.12; // map cells per screen pixel when zoomed all the way in
 
 export type View = { x: number; y: number; unit: number }; // top left corner in cells; cells per screen pixel
 
-export function createView(map: HTMLElement, changed: (view: View, whole: boolean) => void) {
+export function createView(
+  map: HTMLElement,
+  changed: (view: View, whole: boolean, size: { width: number; height: number }) => void,
+) {
   const view: View = { x: 0, y: 0, unit: 1 };
   let box = map.getBoundingClientRect();
   const wholeCity = () => Math.max(width / box.width, height / box.height);
@@ -23,7 +26,7 @@ export function createView(map: HTMLElement, changed: (view: View, whole: boolea
       seen >= all ? (all - seen) / 2 : Math.min(all - seen, Math.max(0, start));
     view.x = keep(view.x, box.width * view.unit, width);
     view.y = keep(view.y, box.height * view.unit, height);
-    changed(view, whole);
+    changed(view, whole, box);
   }
 
   /** Zoom, keeping the spot under (px, py) where it is. */
@@ -48,16 +51,18 @@ export function createView(map: HTMLElement, changed: (view: View, whole: boolea
     update();
   }).observe(map);
 
-  const place = (event: MouseEvent) => {
-    const at = map.getBoundingClientRect();
-    return { x: event.clientX - at.left, y: event.clientY - at.top };
-  };
+  // Asking where the map is on the page is slow while things are changing, so during
+  // a drag use the answer from when it started.
+  let corner = map.getBoundingClientRect();
+  const locate = () => (corner = map.getBoundingClientRect());
+  const place = (event: MouseEvent) => ({ x: event.clientX - corner.left, y: event.clientY - corner.top });
 
   map.addEventListener('wheel', (event) => {
     // On a narrow screen the page itself scrolls, so let it when that's what is wanted.
     const pinch = event.ctrlKey; // how browsers report a pinch on a trackpad
     if (!pinch && (scrollY > 0 || (whole && event.deltaY > 0))) return;
     event.preventDefault();
+    locate();
     const amount = event.deltaMode === 1 ? event.deltaY * 16 : event.deltaY;
     const { x, y } = place(event);
     zoom(Math.exp(-Math.max(-120, Math.min(120, amount)) * (pinch ? 0.01 : 0.003)), x, y);
@@ -69,6 +74,7 @@ export function createView(map: HTMLElement, changed: (view: View, whole: boolea
   map.addEventListener('pointerdown', (event) => {
     if (event.button !== 0 || (event.target as Element).closest('button')) return;
     if (fingers.size === 0) moved = 0;
+    locate();
     fingers.set(event.pointerId, place(event));
   });
   addEventListener('pointermove', (event) => {
@@ -101,8 +107,10 @@ export function createView(map: HTMLElement, changed: (view: View, whole: boolea
   return {
     zoom,
     showAll,
+    dragging: () => fingers.size > 0 && moved >= 5,
     /** The spot on the map under the pointer, in cells. */
     under(event: MouseEvent) {
+      locate();
       const { x, y } = place(event);
       return { x: view.x + x * view.unit, y: view.y + y * view.unit };
     },
