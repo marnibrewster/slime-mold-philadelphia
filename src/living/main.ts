@@ -93,7 +93,9 @@ network.addEventListener('message', ({ data }: MessageEvent<FromNetwork>) => {
   simulation?.setScent(data.smell);
   flow = { shares: data.shares, steps: data.steps, settled: data.settled };
   data.shares.forEach((share, n) => {
-    rows[n].bar.style.transform = `scaleX(${Math.min(1, share * 2)})`; // a full bar is half of all the flow
+    rows[n].bar.style.transform = `scaleX(${share})`; // a full bar is all of the flow
+    const percent = share * 100;
+    rows[n].percent.textContent = !open[n] ? '' : percent > 0 && percent < 1 ? '<1%' : `${Math.round(percent)}%`;
   });
 });
 function updateMap() {
@@ -157,7 +159,8 @@ const decks = bridges.map((bridge, n) => {
 const foodLayer = svg('g', {});
 overlay.append(foodLayer);
 function drawFoods() {
-  overlay.classList.toggle('many', foods.length > 60);
+  overlay.classList.toggle('many', foods.length > 60); // smaller dots, so they don't hide the paths
+  overlay.classList.toggle('crowded', foods.length > 200);
   showSets();
   foodLayer.replaceChildren(
     ...foods.map((food) => {
@@ -190,6 +193,17 @@ overlay.addEventListener('click', (event) => {
   updateMap();
 });
 
+// ---- "Select all", the same for the map's layers, food and bridges ----
+/** Returns a function that keeps the box up to date: checked for all, a dash for some, empty for none. */
+function selectAll(id: string, change: (on: boolean) => void) {
+  const box = $<HTMLInputElement>(id);
+  box.addEventListener('change', () => change(box.checked));
+  return (all: boolean, some: boolean) => {
+    box.checked = all;
+    box.indeterminate = some && !all;
+  };
+}
+
 // ---- Groups of food ----
 const setBoxes = document.querySelectorAll<HTMLInputElement>('#sets input');
 /** Checked when the whole group is on the map, a dash when only part of it is. */
@@ -199,7 +213,7 @@ function showSets() {
     box.checked = here === foodSets[box.value].length;
     box.indeterminate = here > 0 && !box.checked;
   });
-  $<HTMLButtonElement>('#no-food').disabled = foods.length === 0;
+  showAllFood([...setBoxes].every((box) => box.checked), foods.length > 0);
   showKey();
 }
 function changeSet(set: string, add: boolean) {
@@ -220,15 +234,19 @@ setBoxes.forEach((box) =>
     updateMap();
   }),
 );
-$('#no-food').addEventListener('click', () => {
-  foods = [];
+const showAllFood = selectAll('#all-food', (on) => {
+  setBoxes.forEach((box) => (box.checked = on));
+  if (!cells) return; // still loading: the boxes are read when the map is ready
+  if (on) setBoxes.forEach((box) => changeSet(box.value, true));
+  else foods = []; // the visitor's own food too
+  if (on) reveal('food');
   drawFoods();
   updateMap();
 });
 
 // ---- The legend, which switches layers on and off ----
 const layerBoxes = Object.fromEntries(
-  [...document.querySelectorAll<HTMLInputElement>('#layers [type=checkbox]')].map((box) => [box.value, box]),
+  [...document.querySelectorAll<HTMLInputElement>('#layers [id^=layer-]')].map((box) => [box.value, box]),
 );
 /** Grey out whatever isn't on the map right now: switched off, or nothing there to show. */
 function showKey() {
@@ -243,7 +261,19 @@ function showKey() {
     box.parentElement!.classList.toggle('off', !box.checked || there[layer] === false);
   }
 }
+const showAllLayers = selectAll('#all-layers', (on) => {
+  Object.values(layerBoxes).forEach((box) => (box.checked = on));
+  showLayers();
+});
+const septa = ['rail', 'subway', 'trolley'].map((layer) => layerBoxes[layer]);
+const showAllSepta = selectAll('#all-septa', (on) => {
+  septa.forEach((box) => (box.checked = on));
+  showLayers();
+});
 function showLayers() {
+  const boxes = Object.values(layerBoxes);
+  showAllLayers(boxes.every((box) => box.checked), boxes.some((box) => box.checked));
+  showAllSepta(septa.every((box) => box.checked), septa.some((box) => box.checked));
   for (const [layer, box] of Object.entries(layerBoxes)) overlay.classList.toggle(`no-${layer}`, !box.checked);
   simulation?.showMold(layerBoxes.mold.checked);
   simulation?.showGhost(layerBoxes.ghost.checked);
@@ -285,14 +315,14 @@ document.querySelectorAll('.fold').forEach((heading) => {
 });
 const rows = bridges.map((bridge, n) => {
   const row = document.createElement('li');
-  row.innerHTML = `<label><input type="checkbox" checked><span class="name"></span><span class="bar" aria-hidden="true"><i></i></span></label>`;
+  row.innerHTML = `<label><input type="checkbox" checked><span class="name"></span><span class="bar" aria-hidden="true"><i></i></span><span class="percent"></span></label>`;
   row.querySelector('.name')!.textContent = bridge.name;
   const checkbox = row.querySelector('input')!;
   checkbox.addEventListener('change', () => setBridge(n, checkbox.checked));
   row.addEventListener('mouseenter', () => decks[n].classList.add('lit'));
   row.addEventListener('mouseleave', () => decks[n].classList.remove('lit'));
   $('#bridges').append(row);
-  return { row, checkbox, bar: row.querySelector<HTMLElement>('i')! };
+  return { row, checkbox, bar: row.querySelector<HTMLElement>('i')!, percent: row.querySelector<HTMLElement>('.percent')! };
 });
 
 function showBridges() {
@@ -301,7 +331,7 @@ function showBridges() {
     rows[n].row.classList.toggle('closed', !isOpen);
     decks[n].classList.toggle('closed', !isOpen);
   });
-  $('#all').textContent = open.some(Boolean) ? 'Close all' : 'Open all';
+  showAllBridges(open.every(Boolean), open.some(Boolean));
   showKey();
 }
 function setBridge(n: number, isOpen: boolean) {
@@ -310,9 +340,9 @@ function setBridge(n: number, isOpen: boolean) {
   showBridges();
   updateMap();
 }
-$('#all').addEventListener('click', () => {
-  open.fill(!open.some(Boolean));
-  reveal(open[0] ? 'open' : 'closed');
+const showAllBridges = selectAll('#all-bridges', (on) => {
+  open.fill(on);
+  reveal(on ? 'open' : 'closed');
   showBridges();
   updateMap();
 });
@@ -327,8 +357,6 @@ function slider(label: string, min: number, max: number, step: number, value: nu
   $('#sliders').append(wrapper);
 }
 slider('How much slime mold', 20_000, 400_000, 20_000, settings.agentCount, (v) => (settings.agentCount = v));
-slider('How far ahead it feels', 4, 40, 1, settings.sensorDistance, (v) => (settings.sensorDistance = v));
-slider('How few streets it settles for', 0.5, 0.9, 0.01, 0.6, (v) => tell({ sharpness: v }));
 slider('Speed', 0.5, 4, 0.5, speed, (v) => (speed = v));
 
 $('#pause').addEventListener('click', () => {
@@ -364,7 +392,7 @@ $('#demo').addEventListener('click', () => {
   reveal('mold');
   setBridge(n, false);
   // The map moves on the next frame and hides the label, so wait for the one after.
-  requestAnimationFrame(() => requestAnimationFrame(() => showName(decks[n], 'Market Street is closed. Watch the paths move.')));
+  requestAnimationFrame(() => requestAnimationFrame(() => showName(decks[n], 'Market Street is closed. Select the dotted line to reopen it.')));
 });
 let firstVisit = true;
 try {

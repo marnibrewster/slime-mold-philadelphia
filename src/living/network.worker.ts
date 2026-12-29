@@ -7,7 +7,6 @@ import { createNetwork } from './network';
 export type ToNetwork = {
   open?: boolean[];
   foods?: { x: number; y: number }[];
-  sharpness?: number;
   paused?: boolean;
   restart?: boolean;
 };
@@ -54,7 +53,6 @@ addEventListener('message', ({ data }: MessageEvent<ToNetwork>) => {
     network.setMap(data.open, data.foods);
     ready = true;
   }
-  if (data.sharpness !== undefined) network.sharpness = data.sharpness;
   if (data.paused !== undefined) paused = data.paused;
   else sinceChange = 0;
   if (data.restart) {

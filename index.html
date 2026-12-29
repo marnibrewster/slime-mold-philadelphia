@@ -51,22 +51,32 @@
           <h1>Slime mold paths of Philadelphia</h1>
           <button id="info" type="button" aria-expanded="true" aria-controls="details">Minimize</button>
         </div>
-        <p class="short">A model, not real routes.</p>
+        <p class="short">A model, not real routes</p>
         <div id="details">
           <p>
-            Slime mold is a single-celled organism with no brain. It spreads out looking for food,
-            keeps the paths that work and lets the rest wither. What might it build in Philadelphia?
+            Slime mold is a single-celled organism with no brain. It spreads out looking for food and
+            keeps using the paths that help it survive.
           </p>
           <p class="limits">
             This is a model of slime mold. It doesn't show real routes, riders or traffic.
           </p>
           <button id="how" type="button">How to play</button>
 
+          <section class="live">
+            <div class="heading">
+              <div class="buttons">
+                <button id="pause" type="button">Pause</button>
+                <button id="restart" type="button">Start over</button>
+              </div>
+            </div>
+          </section>
+
           <!-- The legend, which also switches layers on and off. What isn't on the map right now is
                greyed out (class "off"), so this never changes size. -->
           <section class="live">
             <h2>On the map</h2>
-            <p class="hint">Check what you want to see. <span class="click">Click</span><span class="tap">Tap</span> a colored square to change its color.</p>
+            <p class="hint"><span class="click">Click</span><span class="tap">Tap</span> a colored square to change its color</p>
+            <label class="select-all"><input type="checkbox" id="all-layers" />Select all</label>
             <ul class="key" id="layers">
               <li><input type="checkbox" id="layer-food" value="food" checked /><i class="dot"></i><label for="layer-food">Food</label></li>
               <li><input type="checkbox" id="layer-mold" value="mold" checked /><i class="mold"></i><label for="layer-mold">Slime mold</label></li>
@@ -74,7 +84,7 @@
               <li><input type="checkbox" id="layer-closed" value="closed" checked /><i class="deck shut"></i><label for="layer-closed">Closed bridges</label></li>
               <li><input type="checkbox" id="layer-highway" value="highway" checked /><i class="highway"></i><label for="layer-highway">Highways</label></li>
               <li class="wide"><input type="checkbox" id="layer-ghost" value="ghost" checked /><input type="color" id="color-ghost" value="#5b8fd6" aria-label="Color for Paths before your last change" /><label for="layer-ghost">Paths before your last change</label></li>
-              <li class="wide caption">SEPTA's real rail lines</li>
+              <li class="wide caption"><input type="checkbox" id="all-septa" /><label for="all-septa">SEPTA rail lines</label></li>
               <li><input type="checkbox" id="layer-rail" value="rail" /><input type="color" id="color-rail" value="#45b8a6" aria-label="Color for Regional Rail" /><label for="layer-rail">Regional Rail</label></li>
               <li><input type="checkbox" id="layer-subway" value="subway" /><input type="color" id="color-subway" value="#a78bfa" aria-label="Color for Subway and El" /><label for="layer-subway">Subway and El</label></li>
               <li><input type="checkbox" id="layer-trolley" value="trolley" /><input type="color" id="color-trolley" value="#e48ac0" aria-label="Color for Trolleys" /><label for="layer-trolley">Trolleys</label></li>
@@ -82,39 +92,35 @@
           </section>
 
           <section class="live">
-            <h2>Change the paths</h2>
-
-            <div class="heading">
-              <h3>Feed it</h3>
-              <button id="no-food" type="button">Remove all</button>
-            </div>
-            <p class="hint"><span class="click">Click</span><span class="tap">Tap</span> the map to add food. <span class="click">Click a dot</span><span class="tap">Tap a dot twice</span> to remove it.</p>
-            <div class="choices" id="sets">
+            <h3><button class="fold" type="button" aria-expanded="true" aria-controls="food-controls">Food controls</button></h3>
+            <p class="hint">Add or remove food for the slime mold</p>
+            <div class="folds" id="food-controls">
+              <label class="select-all"><input type="checkbox" id="all-food" />Select all</label>
+              <div class="choices" id="sets">
               <label><input type="checkbox" value="picked" checked />Spots I picked by hand</label>
               <label><input type="checkbox" value="rail" />Regional Rail stations</label>
               <label><input type="checkbox" value="subway" />Subway and El stations</label>
               <label><input type="checkbox" value="trolley" />Main trolley stops</label>
               <label><input type="checkbox" value="indego" />Indego bike share stations</label>
             </div>
-
-            <div class="heading">
-              <h3>Close a bridge</h3>
-              <button id="all" type="button">Close all</button>
+              <p class="hint">You can also <span class="click">click</span><span class="tap">tap</span> anywhere on the map to add a food source. <span class="click">Click a dot</span><span class="tap">Tap a dot twice</span> to remove it</p>
             </div>
-            <p class="hint"><span class="click">Click</span><span class="tap">Tap</span> an orange bridge on the map, or use the list.</p>
-            <button class="fold" type="button" aria-expanded="false" aria-controls="bridge-list">All 16 bridges</button>
-            <div id="bridge-list" hidden>
-              <p class="hint">Bars show each bridge's share of the flow across the river.</p>
+          </section>
+
+          <section class="live">
+            <h3><button class="fold" type="button" aria-expanded="true" aria-controls="bridge-controls">Bridge control</button></h3>
+            <div class="folds" id="bridge-controls">
+              <p class="hint"><span class="click">Click</span><span class="tap">Tap</span> a bridge on the map, or use the list</p>
+              <div class="columns"><span>Bridge</span><span>% of slime crossing</span></div>
+              <label class="select-all"><input type="checkbox" id="all-bridges" checked />Select all</label>
               <ul id="bridges"></ul>
             </div>
+          </section>
 
-            <h3 class="folding"><button class="fold" type="button" aria-expanded="true" aria-controls="controls">Slime controls</button></h3>
-            <div id="controls">
+          <section class="live">
+            <h3><button class="fold" type="button" aria-expanded="true" aria-controls="slime-controls">Slime controls</button></h3>
+            <div class="folds" id="slime-controls">
               <div id="sliders"></div>
-              <div class="buttons">
-                <button id="pause" type="button">Pause</button>
-                <button id="restart" type="button">Start over</button>
-            </div>
             </div>
           </section>
 
@@ -163,7 +169,7 @@
                 <a href="https://data-septa.opendata.arcgis.com/" target="_blank" rel="noopener noreferrer">SEPTA open data.</a>
                 Bike share stations, December 2026:
                 <a href="https://www.rideindego.com/about/data/" target="_blank" rel="noopener noreferrer">Indego data.</a>
-                Trolley stops are the busiest ones, spaced apart. Nearby Indego stations are grouped.
+                Trolley stops are the busiest ones, spaced apart.
                 My hand-picked spots are stand-ins.
               </p>
               <h3>Feedback</h3>
@@ -192,13 +198,13 @@
     <!-- Opens by itself on a first visit, and from the "How to play" button. -->
     <dialog id="welcome" aria-labelledby="welcome-title">
       <h2 id="welcome-title">Change what the slime mold builds</h2>
-      <p>The yellow paths are slime mold, growing along Philadelphia's streets to connect its food.</p>
+      <p>The yellow paths are slime mold, growing along Philadelphia's streets to connect its food</p>
       <ul>
-        <li><i class="dot"></i><span><b>Feed it.</b> <span class="click">Click</span><span class="tap">Tap</span> the map to add food, or add every subway station at once.</span></li>
-        <li><i class="deck"></i><span><b>Close a bridge.</b> <span class="click">Click</span><span class="tap">Tap</span> an orange bridge and the paths find another way.</span></li>
-        <li><i class="rail"></i><span><b>Switch layers.</b> Show SEPTA's real rail lines next to its paths.</span></li>
+        <li><i class="dot"></i><span><b>Feed the mold:</b> <span class="click">Click</span><span class="tap">Tap</span> the map to add food, or add food at SEPTA stations</span></li>
+        <li><i class="deck"></i><span><b>Open and close bridges:</b> <span class="click">Click</span><span class="tap">Tap</span> an orange bridge and see what the mold does</span></li>
+        <li><i class="rail"></i><span><b>Turn layers on and off:</b> Highways, SEPTA routes, food, bridges, etc.</span></li>
       </ul>
-      <p class="limits"><span class="click">Scroll or pinch</span><span class="tap">Pinch</span> to zoom, drag to move. It's a model, not real routes.</p>
+      <p class="limits"><span class="click">Scroll or pinch</span><span class="tap">Pinch</span> to zoom, drag to move</p>
       <div class="buttons">
         <button id="demo" class="main" type="button">Close a bridge for me</button>
         <button id="explore" type="button">Let me explore</button>

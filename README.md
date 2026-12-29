@@ -46,7 +46,7 @@ It's built with TypeScript and Vite, with no framework and no map library.
 
 - City limits, rivers, streets and highways: [City of Philadelphia open data](https://data-phl.opendata.arcgis.com/)
 - Stations and rail lines: [SEPTA open data](https://data-septa.opendata.arcgis.com/). The Regional Rail data is from 2020–2021, so newer changes may be missing.
-- Bike share stations: [Indego](https://www.rideindego.com/about/data/), December 2026, with nearby stations grouped
+- Bike share stations: [Indego](https://www.rideindego.com/about/data/), December 2026
 - The default food spots are stand-ins I placed by hand.
 
 ## References

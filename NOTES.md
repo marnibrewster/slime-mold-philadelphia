@@ -83,6 +83,12 @@ One line each, newest at the bottom of each section.
 - 2026-12-29: One welcome popup instead of a step-by-step tour. It opens on a first visit (remembered in the browser's `localStorage`) and from "How to play". Its main button closes the Market Street bridge, so people see the idea instead of reading it.
 - 2026-12-29: Without WebGPU the page shows a message and `public/recording.mp4` instead of the map and its controls. The recording is the real page: 62 seconds from "Start over", with Market, JFK, Chestnut, Walnut and South closed after 40, played about 5 times faster.
 - 2026-12-29: Hints say "Tap" when the main pointer is a finger and "Click" otherwise (`.tap` and `.click` in `style.css`).
+- 2026-12-29: Two sliders are left: how much slime mold, and speed. How far it senses (12 cells) and how many paths it keeps (`sharpness`, 0.6) are fixed now, because no name made them clear.
+- 2026-12-29: Bridge bars are drawn to scale, with a percentage: all the open bridges together make 100% of the slime mold crossing the river.
+- 2026-12-29: "Change the paths" is now three sections that fold, all open at first: Food controls, Bridge control and Slime controls (this replaces the bridge list starting folded). Pause and Start over sit above them, so they're always in reach.
+- 2026-12-29: Map layers, food and bridges each start with the same "Select all" checkbox: checked for all, a dash for some, empty for none. It replaces "Remove all" and "Close all".
+- 2026-12-29: "SEPTA rail lines" in the legend is a checkbox for all three kinds of line at once.
+- 2026-12-29: Every Indego station inside the city is its own food now (330), replacing the 86 groups: the groups hid what the set was. The main paths show after about half a minute on my Mac; settling fully takes several minutes. All sets together are 492 foods. Not tried on a phone.
 
 ### ORGANISM
 
