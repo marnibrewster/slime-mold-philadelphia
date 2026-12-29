@@ -23,7 +23,7 @@
     <main>
       <div class="map" id="map">
         <canvas id="canvas"></canvas>
-        <svg id="overlay" role="group" aria-label="Map of Philadelphia. Click a bridge to open or close it."></svg>
+        <svg id="overlay" role="group" aria-label="Map of Philadelphia. Choose a bridge to open or close it."></svg>
         <div class="zoom">
           <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
           <button id="zoom-out" type="button" aria-label="Zoom out" disabled>−</button>
@@ -31,6 +31,20 @@
         </div>
         <p id="name" hidden></p>
         <p class="message" id="message" role="status">Loading the streets…</p>
+        <!-- Shown instead of the map when the browser has no WebGPU. -->
+        <div id="fallback" role="status" hidden>
+          <h2>This browser can't grow the slime mold</h2>
+          <p>
+            The live map needs WebGPU, which is missing or turned off here.
+            Try the latest version of Chrome, Edge or Safari.
+          </p>
+          <p>
+            Here's a recording instead: the paths grow, then five bridges close and they find another way.
+            It's sped up, and it's a model, not real routes.
+          </p>
+          <video src="./recording.mp4" width="880" height="960" preload="none" controls muted loop playsinline
+            aria-label="Recording: yellow slime mold paths grow along Philadelphia's streets, then move when five bridges close."></video>
+        </div>
       </div>
       <div class="panel">
         <div class="heading">
@@ -50,9 +64,9 @@
 
           <!-- The legend, which also switches layers on and off. What isn't on the map right now is
                greyed out (class "off"), so this never changes size. -->
-          <section>
+          <section class="live">
             <h2>On the map</h2>
-            <p class="hint">Check what you want to see. Click a colored square to change its color.</p>
+            <p class="hint">Check what you want to see. <span class="click">Click</span><span class="tap">Tap</span> a colored square to change its color.</p>
             <ul class="key" id="layers">
               <li><input type="checkbox" id="layer-food" value="food" checked /><i class="dot"></i><label for="layer-food">Food</label></li>
               <li><input type="checkbox" id="layer-mold" value="mold" checked /><i class="mold"></i><label for="layer-mold">Slime mold</label></li>
@@ -67,14 +81,14 @@
           </ul>
           </section>
 
-          <section>
+          <section class="live">
             <h2>Change the paths</h2>
 
             <div class="heading">
               <h3>Feed it</h3>
               <button id="no-food" type="button">Remove all</button>
             </div>
-            <p class="hint">Click the map to add food. Click a dot to remove it.</p>
+            <p class="hint"><span class="click">Click</span><span class="tap">Tap</span> the map to add food. <span class="click">Click a dot</span><span class="tap">Tap a dot twice</span> to remove it.</p>
             <div class="choices" id="sets">
               <label><input type="checkbox" value="picked" checked />Spots I picked by hand</label>
               <label><input type="checkbox" value="rail" />Regional Rail stations</label>
@@ -87,7 +101,7 @@
               <h3>Close a bridge</h3>
               <button id="all" type="button">Close all</button>
             </div>
-            <p class="hint">Click an orange bridge on the map, or use the list.</p>
+            <p class="hint"><span class="click">Click</span><span class="tap">Tap</span> an orange bridge on the map, or use the list.</p>
             <button class="fold" type="button" aria-expanded="false" aria-controls="bridge-list">All 16 bridges</button>
             <div id="bridge-list" hidden>
               <p class="hint">Bars show each bridge's share of the flow across the river.</p>
@@ -180,11 +194,11 @@
       <h2 id="welcome-title">Change what the slime mold builds</h2>
       <p>The yellow paths are slime mold, growing along Philadelphia's streets to connect its food.</p>
       <ul>
-        <li><i class="dot"></i><span><b>Feed it.</b> Click the map to add food, or add every subway station at once.</span></li>
-        <li><i class="deck"></i><span><b>Close a bridge.</b> Click an orange bridge and the paths find another way.</span></li>
+        <li><i class="dot"></i><span><b>Feed it.</b> <span class="click">Click</span><span class="tap">Tap</span> the map to add food, or add every subway station at once.</span></li>
+        <li><i class="deck"></i><span><b>Close a bridge.</b> <span class="click">Click</span><span class="tap">Tap</span> an orange bridge and the paths find another way.</span></li>
         <li><i class="rail"></i><span><b>Switch layers.</b> Show SEPTA's real rail lines next to its paths.</span></li>
       </ul>
-      <p class="limits">Scroll or pinch to zoom, drag to move. It's a model, not real routes.</p>
+      <p class="limits"><span class="click">Scroll or pinch</span><span class="tap">Pinch</span> to zoom, drag to move. It's a model, not real routes.</p>
       <div class="buttons">
         <button id="demo" class="main" type="button">Close a bridge for me</button>
         <button id="explore" type="button">Let me explore</button>

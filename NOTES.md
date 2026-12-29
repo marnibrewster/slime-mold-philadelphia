@@ -81,6 +81,8 @@ One line each, newest at the bottom of each section.
 - 2026-12-29: The ghost (blue) is the network just before the last change to bridges or food. Several quick changes in a row are compared with what was there before the first.
 - 2026-12-29: The sidebar is organized by what a visitor can do: "Change the paths" holds food, bridges and "Slime controls". The bridge list starts folded. The legend ("On the map") is also the layer switches: every layer has a checkbox, and the old paths and the three kinds of rail line have a color to pick. It never changes size: what isn't on the map is greyed out. Hidden slime mold keeps growing.
 - 2026-12-29: One welcome popup instead of a step-by-step tour. It opens on a first visit (remembered in the browser's `localStorage`) and from "How to play". Its main button closes the Market Street bridge, so people see the idea instead of reading it.
+- 2026-12-29: Without WebGPU the page shows a message and `public/recording.mp4` instead of the map and its controls. The recording is the real page: 62 seconds from "Start over", with Market, JFK, Chestnut, Walnut and South closed after 40, played about 5 times faster.
+- 2026-12-29: Hints say "Tap" when the main pointer is a finger and "Click" otherwise (`.tap` and `.click` in `style.css`).
 
 ### ORGANISM
 

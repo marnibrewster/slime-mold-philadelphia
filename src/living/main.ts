@@ -370,7 +370,20 @@ let firstVisit = true;
 try {
   firstVisit = !localStorage.getItem(seen);
 } catch {}
-if (firstVisit) welcome.showModal();
+
+// ---- Without WebGPU ----
+/** Nothing can grow here, so say so and play a recording instead. */
+function showRecording() {
+  document.body.classList.add('no-gpu');
+  welcome.close();
+  $<HTMLElement>('#fallback').hidden = false;
+  const video = $<HTMLVideoElement>('#fallback video');
+  video.preload = 'auto';
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) video.play().catch(() => {}); // it has a play button
+  network.terminate();
+}
+const works = Boolean(await navigator.gpu?.requestAdapter().catch(() => null));
+if (works && firstVisit) welcome.showModal();
 
 // ---- Go ----
 showBridges();
@@ -420,16 +433,21 @@ function loop(now: number) {
 }
 requestAnimationFrame(loop);
 
-simulation = await createSimulation(canvas, mapReady);
-cells = (await mapReady).cells;
-showLayers();
-showColors();
-setBoxes.forEach((box) => changeSet(box.value, box.checked)); // whatever was ticked while loading
-drawFoods();
-updateMap();
-if (!simulation) {
-  message.textContent =
-    "This page needs WebGPU, which this browser doesn't offer. Try a recent version of Chrome, Edge or Safari.";
+if (works) {
+  simulation = await createSimulation(canvas, mapReady).catch((error) => {
+    console.error(error);
+    return null;
+  });
+}
+if (simulation) {
+  cells = (await mapReady).cells;
+  showLayers();
+  showColors();
+  setBoxes.forEach((box) => changeSet(box.value, box.checked)); // whatever was ticked while loading
+  drawFoods();
+  updateMap();
+} else {
+  showRecording();
 }
 
 // For poking at it from the browser console while developing.

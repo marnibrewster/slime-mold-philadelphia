@@ -151,9 +151,25 @@ section .hint { margin-bottom: 8px; }
 #welcome .main { background: var(--slime); border-color: var(--slime); color: #14181a; font-weight: 600; }
 #welcome .main:hover { background: #ffe584; }
 
+/* A finger taps, a mouse clicks. */
+.tap { display: none; }
+@media (pointer: coarse) {
+  .tap { display: inline; }
+  .click { display: none; }
+}
+
+/* No WebGPU: a message and a recording take the map's place, and the controls go. */
+.no-gpu :is(#canvas, #overlay, .zoom, #message, #how, #info, .live) { display: none; }
+#fallback { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; }
+#fallback :is(h2, p) { width: 100%; max-width: 540px; }
+#fallback h2 { font-size: 20px; margin-bottom: 8px; }
+#fallback video { flex: 0 1 auto; min-height: 0; max-width: 100%; width: auto; height: auto; border-radius: 8px; }
+
 @media (max-width: 800px) {
   main { display: block; height: auto; }
   .map { height: auto; width: 100%; aspect-ratio: 0.92; } /* the shape of the city */
+  .no-gpu .map { aspect-ratio: auto; }
+  #fallback { height: auto; padding: 20px 20px 0; }
   .panel { padding: 20px; }
   #bridges { --row: 36.5px; }
   li label, .choices label { padding: 7px 0; }
