@@ -6,7 +6,7 @@ export default defineConfig({
   base: './',
   build: {
     // Vite only builds index.html unless it's told about other pages.
-    rolldownOptions: { input: ['index.html', 'living.html'] },
+    rolldownOptions: { input: ['index.html', 'by-hand.html'] },
   },
   devtools: {
     // Remove this `apply` property to enable devtools for build as well

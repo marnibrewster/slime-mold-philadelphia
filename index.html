@@ -4,10 +4,129 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>physarum</title>
+    <link rel="stylesheet" href="/src/living/style.css" />
+    <title>Slime mold paths of Philadelphia</title>
   </head>
   <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.ts"></script>
+    <main>
+      <div class="map" id="map">
+        <canvas id="canvas"></canvas>
+        <svg id="overlay" role="group" aria-label="Map of Philadelphia. Click a bridge to open or close it."></svg>
+        <div class="zoom">
+          <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+          <button id="zoom-out" type="button" aria-label="Zoom out" disabled>−</button>
+          <button id="zoom-all" type="button" disabled>Whole city</button>
+        </div>
+        <p id="name" hidden></p>
+        <p class="message" id="message" role="status">Loading the streets…</p>
+      </div>
+      <div class="panel">
+        <div class="heading">
+          <h1>Slime mold paths of Philadelphia</h1>
+          <button id="info" type="button" aria-expanded="true" aria-controls="details">Minimize</button>
+        </div>
+        <p class="short">A model, not real routes.</p>
+        <div id="details">
+          <p>
+            Slime mold is a single-celled organism with no brain. It spreads out looking for food,
+            keeps the paths that work and lets the rest wither. What might it build in Philadelphia?
+          </p>
+          <p>
+            Open and close bridges to see the impact on routing.
+            Slime mold can only grow along the city's streets.
+            Click the map to add / remove food.
+            Scroll or pinch to zoom, and drag to move around.
+          </p>
+          <p class="limits">
+            This is a model of slime mold. It doesn't show real routes, riders or traffic.
+          </p>
+          <ul class="key" aria-label="What's on the map">
+            <li><i class="dot"></i>Food</li>
+            <li><i class="mold"></i>Slime mold</li>
+            <li><i class="deck"></i>Bridge</li>
+            <li><i class="deck shut"></i>Closed bridge</li>
+            <li><i class="highway"></i>Highway (it can't grow here)</li>
+          </ul>
+          <p class="hint">
+            The food spots were placed by hand, to give the slime mold something to connect.
+            Add or remove some and you'll get a different network.
+          </p>
+
+          <section>
+            <div class="heading">
+              <h2><button class="fold" type="button" aria-expanded="true" aria-controls="bridge-list">Bridges</button></h2>
+              <button id="all" type="button">Close all</button>
+            </div>
+            <div id="bridge-list">
+              <p class="hint">Bars show each bridge's share of the flow across the river.</p>
+              <ul id="bridges"></ul>
+            </div>
+          </section>
+
+          <section>
+            <h2>Slime mold</h2>
+            <div id="sliders"></div>
+            <div class="buttons">
+              <button id="pause" type="button">Pause</button>
+              <button id="restart" type="button">Start over</button>
+            </div>
+          </section>
+
+          <section>
+            <h2><button class="fold" type="button" aria-expanded="false" aria-controls="about">About this</button></h2>
+            <div id="about" hidden>            
+              <h3>Why I made this</h3>
+              <p>
+                I live in the Philadelphia now, but I used to grow shiitake mushrooms (among other things) on a farm in the 
+                Finger Lakes of New York. I implemented Korean Natural Farming methods on my farm, which relies on working 
+                with the indigenous microorganisms of a landscape to optimize nutrition and output. 
+                My day job is frontend engineering work in maps. I'm curious about what we can learn from biology as it  
+                relates to transit, and I'm curious about continuing to learn skills around mapping and geo data.
+              </p>
+              <h3>Inspiration</h3>
+              <p>
+                In 2010, Tero et al did an experiment with slime mold, <i>Physarum polycephalum</i>, on a miniature of Tokyo and the 
+                surrounding cities. They saw that the network of tubes that the slime mold created was very similar to the rail system 
+                that already existed.
+              </p>
+              <h3>How does my version work</h3>
+              <p>
+                Every street is treated as a tube, and food is pushed through the tubes from spot to spot.
+                Tubes that carry more get thicker, and thicker tubes carry more. The rest shrink.
+                Then thousands of tiny particles follow the thick tubes and leave the yellow trail.
+              </p>
+              <h3>Limitations</h3>
+              <p>
+                This virtual model doesn't know about traffic, hills, safety, or where people need to go.
+                A quiet block and a six-lane road differ only in length.
+                Highways are drawn to help you find your way, but the mold can't use them.
+              </p>
+              <h3>References</h3>
+              <p>
+                This is a simplified mix of two models:
+                <a href="https://doi.org/10.1126/science.1177894" target="_blank" rel="noopener noreferrer">Tero and others (2010)</a>, the Tokyo study, for the tubes, and
+                <a href="https://doi.org/10.1162/artl.2010.16.2.16202" target="_blank" rel="noopener noreferrer">Jones (2010)</a> for the particles.
+              </p>
+              <p>
+                Do you have some feedback for me? Questions, comments, suggestions, requests are great:
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSfW5s4O3Idc4IVKccwEuXIWfBPZ4Tgvd2a15q1DECvuoGRCFg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">
+                  google form
+                </a>
+              </p>
+              <p>
+                <a href="https://github.com/marnibrewster" target="_blank" rel="noopener noreferrer">
+                  Find me on GitHub
+                </a>
+              </p>
+            </div>
+          </section>
+          <p class="credit">City outline, rivers, streets and highways: 
+            <a href="https://data-phl.opendata.arcgis.com/" target="_blank" rel="noopener noreferrer">Philadelphia open data.</a>
+            Food points are stand-ins.
+          </p>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="/src/living/main.ts"></script>
   </body>
 </html>

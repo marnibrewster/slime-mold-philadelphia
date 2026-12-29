@@ -1,11 +1,13 @@
 import { bridges } from './bridges';
 import { startingFoods } from './foods';
+import highways from './highways.json';
 import { createSimulation, type Settings } from './gpu';
 import {
   bridgeLines, buildCells, buildFood, cityPathData, ground, growingCells, nearestStreet, project,
 } from './map';
 import type { FromNetwork, ToNetwork } from './network.worker';
 import { createView } from './view';
+import type { LonLat } from './map';
 
 // ---- The numbers to play with ----
 const settings: Settings = {
@@ -38,14 +40,22 @@ const $ = <T extends Element>(selector: string) => document.querySelector<T>(sel
 const canvas = $<HTMLCanvasElement>('#canvas');
 const overlay = $<SVGSVGElement>('#overlay');
 
+const nameTag = $<HTMLElement>('#name');
+let tapped: unknown = null; // the food whose name a finger has brought up
+function hideName() {
+  nameTag.hidden = true;
+  tapped = null;
+}
+
 // ---- Zooming and moving around the map ----
 let shown = { x: 0, y: 0, unit: 1 }; // the view, in canvas pixels, for the GPU
+let size = [1, 1]; // of the canvas
 const view = createView($<HTMLElement>('#map'), ({ x, y, unit }, whole) => {
   const { clientWidth: w, clientHeight: h } = overlay;
   const sharp = Math.min(devicePixelRatio, 2);
-  if (canvas.width !== Math.round(w * sharp)) canvas.width = Math.round(w * sharp);
-  if (canvas.height !== Math.round(h * sharp)) canvas.height = Math.round(h * sharp);
   shown = { x, y, unit: unit / sharp };
+  size = [Math.round(w * sharp), Math.round(h * sharp)];
+  hideName(); // the map moved out from under it
   overlay.setAttribute('viewBox', `${x} ${y} ${w * unit} ${h * unit}`);
   overlay.style.setProperty('--unit', String(unit)); // keeps the food dots the same size on screen
   overlay.classList.toggle('whole', whole);
@@ -90,15 +100,43 @@ function svg(tag: string, attributes: Record<string, string | number>) {
 }
 
 overlay.append(svg('path', { class: 'city', d: cityPathData }));
+// Highways are only there to help people find their way; the slime mold can't use them.
+const highwayPath = highways
+  .map((line) => `M${line.map((at) => project(at as LonLat)).map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join('L')}`)
+  .join('');
+overlay.append(svg('path', { class: 'highway', d: highwayPath }));
+
+// A small label with the name of what's under the pointer.
+function showName(target: Element, text: string) {
+  const map = $<HTMLElement>('#map').getBoundingClientRect();
+  const at = target.getBoundingClientRect();
+  nameTag.textContent = text;
+  nameTag.hidden = false;
+  // Centered above the target, but always inside the map.
+  const half = nameTag.offsetWidth / 2;
+  const middle = Math.min(map.width - half - 4, Math.max(half + 4, at.left + at.width / 2 - map.left));
+  const above = at.top - map.top - nameTag.offsetHeight - 6;
+  nameTag.style.left = `${middle - half}px`;
+  nameTag.style.top = `${above > 4 ? above : at.bottom - map.top + 6}px`;
+}
+let touching = false; // a finger can't hover, so it gets the name first
+addEventListener('pointerdown', (event) => (touching = event.pointerType === 'touch'), true);
+function nameOnHover(element: Element, text: string) {
+  element.addEventListener('pointerenter', () => {
+    if (!touching) showName(element, text);
+  });
+  element.addEventListener('pointerleave', () => {
+    if (!touching) hideName();
+  });
+}
 const decks = bridges.map((bridge, n) => {
   const group = svg('g', { class: 'bridge' });
-  const title = svg('title', {});
-  title.textContent = bridge.name;
-  group.append(title, svg('line', { class: 'hit', ...bridgeLines[n] }), svg('line', { class: 'deck', ...bridgeLines[n] }));
+  group.append(svg('line', { class: 'hit', ...bridgeLines[n] }), svg('line', { class: 'deck', ...bridgeLines[n] }));
   group.addEventListener('click', (event) => {
     event.stopPropagation();
     setBridge(n, !open[n]);
   });
+  nameOnHover(group, bridge.name);
   overlay.append(group);
   return group;
 });
@@ -109,11 +147,15 @@ function drawFoods() {
   foodLayer.replaceChildren(
     ...foods.map((food) => {
       const dot = svg('circle', { class: 'food', cx: food.x, cy: food.y });
-      const title = svg('title', {});
-      title.textContent = food.name;
-      dot.append(title);
+      nameOnHover(dot, food.name);
       dot.addEventListener('click', (event) => {
         event.stopPropagation();
+        if (touching && tapped !== food) {
+          showName(dot, `${food.name} (tap again to remove)`);
+          tapped = food;
+          return;
+        }
+        hideName();
         foods = foods.filter((other) => other !== food);
         drawFoods();
         updateMap();
@@ -124,6 +166,7 @@ function drawFoods() {
 }
 
 overlay.addEventListener('click', (event) => {
+  if (tapped) return hideName(); // a tap elsewhere just puts the name away
   const { x, y } = view.under(event);
   const street = nearestStreet(x, y);
   if (!street) return;
@@ -133,6 +176,18 @@ overlay.addEventListener('click', (event) => {
 });
 
 // ---- The panel ----
+$('#info').addEventListener('click', () => {
+  const minimized = document.body.classList.toggle('minimized'); // the map grows to fill the space
+  $('#info').textContent = minimized ? 'Show info' : 'Minimize';
+  $('#info').setAttribute('aria-expanded', String(!minimized));
+});
+document.querySelectorAll('.fold').forEach((heading) => {
+  const section = $<HTMLElement>(`#${heading.getAttribute('aria-controls')}`);
+  heading.addEventListener('click', () => {
+    section.hidden = !section.hidden;
+    heading.setAttribute('aria-expanded', String(!section.hidden)); // also turns the arrow, in style.css
+  });
+});
 const rows = bridges.map((bridge, n) => {
   const row = document.createElement('li');
   row.innerHTML = `<label><input type="checkbox" checked><span class="name"></span><span class="bar" aria-hidden="true"><i></i></span></label>`;
@@ -197,6 +252,9 @@ simulation?.restart(cells);
 function loop() {
   if (!simulation) return;
   if (!paused) for (let i = 0; i < stepsPerFrame; i++) simulation.step(settings);
+  // Changing the size wipes the canvas, so do it right before drawing.
+  if (canvas.width !== size[0]) canvas.width = size[0];
+  if (canvas.height !== size[1]) canvas.height = size[1];
   simulation.draw(settings, shown);
   message.hidden = true;
   requestAnimationFrame(loop);

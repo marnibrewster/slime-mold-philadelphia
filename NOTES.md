@@ -67,7 +67,10 @@ One line each, newest at the bottom of each section.
 - 2026-12-29: All of Philadelphia is on the map (2,509 × 2,736 cells, about 11 meters each; 40,417 street lines). The first street version cut off the Northeast.
 - 2026-12-29: 35 food points, placed by hand, are stand-ins spread over the city. The shape of the network means nothing about Philadelphia until the food does.
 - 2026-12-29: Zooming changes only the picture. The network grows over the whole city, on screen or not.
-- 2026-12-29: The build makes both pages, with relative links so it works at any address. Still open: which one opens first. Right now that's `index.html`, my hand-written version; the interactive map is at `living.html`.
+- 2026-12-29: The build makes both pages, with relative links so it works at any address. The interactive map is the homepage (`index.html`, called `living.html` until today); my hand-written version is `by-hand.html`.
+- 2026-12-29: The info section can be minimized at any width, and the bridge list on its own. When the info is minimized, a small card stays in the corner with the title and "A model, not real routes", so the label never disappears.
+- 2026-12-29: Highways (I-76, I-95, I-676, Woodhaven Road, Betsy Ross Bridge; `Street_Centerline` class 1) are drawn as faint lines for orientation only. The slime mold can't grow on them: on a flat map they'd seem to connect to every street they pass over.
+- 2026-12-29: The page explains itself: two sentences on slime mold at the top, a key, a note that the food was placed by hand, and a folded "About this" with how it works, its limits, and links to Tero (2010) and Jones (2010). It says "a simplified mix" of the two, not a reproduction of either.
 
 ### ORGANISM
 
