@@ -1,0 +1,42 @@
+import type { LonLat } from './map';
+
+// STAND-INS. What the food represents is still an open decision (see NOTES.md).
+// These are places picked by hand, at approximate positions, spread over the
+// whole city so there is something to connect.
+export const startingFoods: { name: string; at: LonLat }[] = [
+  { name: 'Germantown', at: [-75.173, 40.031] },
+  { name: 'Manayunk', at: [-75.221, 40.0265] },
+  { name: 'East Falls', at: [-75.188, 40.012] },
+  { name: 'Wynnefield', at: [-75.228, 39.992] },
+  { name: 'Strawberry Mansion', at: [-75.182, 39.989] },
+  { name: 'Temple', at: [-75.155, 39.981] },
+  { name: 'Fishtown', at: [-75.134, 39.9695] },
+  { name: 'Belmont', at: [-75.209, 39.972] },
+  { name: '52nd & Market', at: [-75.2247, 39.96] },
+  { name: 'City Hall', at: [-75.1636, 39.9526] },
+  { name: 'Old City', at: [-75.145, 39.95] },
+  { name: 'Clark Park', at: [-75.21, 39.948] },
+  { name: '30th Street Station', at: [-75.1835, 39.9557] },
+  { name: 'Art Museum', at: [-75.179, 39.966] },
+  { name: 'Grays Ferry', at: [-75.195, 39.937] },
+  { name: 'Italian Market', at: [-75.158, 39.938] },
+  { name: 'Point Breeze', at: [-75.181, 39.933] },
+  { name: 'Kingsessing', at: [-75.226, 39.934] },
+  { name: 'FDR Park', at: [-75.182, 39.904] },
+  { name: 'Eastwick', at: [-75.232, 39.907] },
+  { name: 'Chestnut Hill', at: [-75.2075, 40.0765] },
+  { name: 'Upper Roxborough', at: [-75.238, 40.07] },
+  { name: 'Mount Airy', at: [-75.19, 40.058] },
+  { name: 'Oak Lane', at: [-75.139, 40.054] },
+  { name: 'Olney', at: [-75.121, 40.038] },
+  { name: 'Kensington', at: [-75.122, 39.997] },
+  { name: 'Port Richmond', at: [-75.105, 39.983] },
+  { name: 'Frankford', at: [-75.083, 40.019] },
+  { name: 'Oxford Circle', at: [-75.078, 40.036] },
+  { name: 'Mayfair', at: [-75.048, 40.035] },
+  { name: 'Fox Chase', at: [-75.082, 40.076] },
+  { name: 'Rhawnhurst', at: [-75.055, 40.056] },
+  { name: 'Bustleton', at: [-75.034, 40.084] },
+  { name: 'Torresdale', at: [-74.995, 40.045] },
+  { name: 'Somerton', at: [-75.014, 40.118] },
+];

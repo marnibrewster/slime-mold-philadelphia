@@ -38,6 +38,13 @@ One line each, newest at the bottom of each section.
 - 2026-12-26: Scent doesn't cross water: its distance is now measured over land with a flood fill from each food, not in a straight line. This matches the dish, where the smell would travel through the agar. Diagonals count as two steps, so scent spreads in a diamond, not a circle.
 - 2026-12-26: The first bridge doesn't hold. West Philly linked to a food across the river in 3 of 5 scratch runs after 900 steps, 1 of 5 after 3,600 and 0 of 5 after 7,200 (bridge 3 or 5 pixels wide). My own runs on screen did the same: connected early, then not.
 - 2026-12-26: Next model: Tero's flow model, because flow between foods is a reason to keep a link. Show it beside the agent model on the same map: one wanders, the other connects (the second half is a guess until it's built).
+- 2026-12-26: Claude writes the code from here and I direct: the question, the map, how it looks and feels. One visible change at a time, with a short explanation after.
+- 2026-12-26: The finished thing is an interactive map with levers: close a bridge and watch where the network goes. Trolleys and bus routes could be levers later.
+- 2026-12-26: The GPU version is its own page (`living.html`, `src/living/`). `src/main.ts` stays as the version I wrote by hand.
+- 2026-12-28: Agents alone don't make a network on the street grid. In about six combinations of settings they either lit up every street or clumped in place. So the flow model (after Tero) picks the streets, and the agents grow along them. This replaces "show it beside the agent model" (2026-12-26).
+- 2026-12-28: The flow model runs in a Web Worker (a second thread), because solving it on the page's own thread froze the animation.
+- 2026-12-28: History matters. After Market was closed and reopened, Girard's share settled near 1%, not the 9% it had before (one run, on the smaller map). So the network after a reopening isn't the network from before.
+- 2026-12-29: For the whole city: 200,000 agents by default. The GPU visits only the 1 million cells that are streets, not all 6.9 million, and agents that start over land on a street. Measured 60 frames a second on my Mac at 1280×800; 400,000 agents had dropped to 23, before the last of those changes.
 
 ### MAP
 
@@ -53,6 +60,14 @@ One line each, newest at the bottom of each section.
 - 2026-12-26: Rivers get a 1-pixel stroke on top of their fill. The Schuylkill is barely wider than a pixel, and without the stroke there were diagonal gaps to slip through. In a separate check, the stroke split the land into two pieces, east and west. Rivers are drawn slightly wide as a result.
 - 2026-12-26: A bridge is a strip erased from the river before its pixels are read, so it becomes land. One so far, roughly the Market Street Bridge, 3 pixels wide (over 300 meters, far wider than the real one). It isn't open to motor vehicles right now, which is one more thing to weigh in deciding which bridges count.
 - 2026-12-26: Put it online once it has the map, a title and label saying it's a model, and a layout that works on a phone. WebGPU can come after.
+- 2026-12-28: The street grid is the ground: the slime mold grows only along streets. City of Philadelphia `Street_Centerline` (same service as the outline), classes 2–5 (arterials to local streets), 12 and 15 (trails and walkways), plus Roosevelt Boulevard. Expressways, ramps and driveways are left out.
+- 2026-12-28: Every street counts the same per meter. A quiet block and a six-lane road differ only in length, so the network says nothing about comfort or safety.
+- 2026-12-28: 16 street bridges over the Schuylkill, end points worked out from the city's street and river data. Left out: expressways, rail and trail bridges, and Martin Luther King Drive (it passes under Spring Garden Street, and a flat map can't separate the two).
+- 2026-12-28: Food is still open. Not households without a car; groceries was only a brainstorm. Interested in the High Injury Network, crash data, DVRPC bike counts, Complete Streets and the bike network. For someone on a bike the danger is riding along a bad street, not crossing one.
+- 2026-12-29: All of Philadelphia is on the map (2,509 × 2,736 cells, about 11 meters each; 40,417 street lines). The first street version cut off the Northeast.
+- 2026-12-29: 35 food points, placed by hand, are stand-ins spread over the city. The shape of the network means nothing about Philadelphia until the food does.
+- 2026-12-29: Zooming changes only the picture. The network grows over the whole city, on screen or not.
+- 2026-12-29: The build makes both pages, with relative links so it works at any address. Still open: which one opens first. Right now that's `index.html`, my hand-written version; the interactive map is at `living.html`.
 
 ### ORGANISM
 

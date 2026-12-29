@@ -1,0 +1,83 @@
+:root {
+  color-scheme: dark;
+  --page: #090c0d;
+  --text: #dfe3dc;
+  --quiet: #97a19d;
+  --line: #263031;
+  --slime: #f2d45c;
+  --open: #ef9f5b;
+  font: 15px/1.5 system-ui, sans-serif;
+  background: var(--page);
+  color: var(--text);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main {
+  display: grid;
+  grid-template-columns: 1fr minmax(280px, 360px);
+  gap: 24px;
+  height: 100vh;
+}
+/* The space for the map, the bridge list and the sliders is set aside here, before the
+   script has loaded, so nothing moves when they arrive. */
+.map { position: relative; height: 100vh; min-width: 0; overflow: hidden; background: #090c0d; }
+.map canvas, .map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map svg { cursor: crosshair; touch-action: none; user-select: none; }
+.map svg.whole { touch-action: pan-y; } /* until you zoom in, a finger still scrolls the page */
+.zoom { position: absolute; top: 16px; left: 16px; display: flex; gap: 6px; }
+.zoom button { min-width: 36px; min-height: 36px; background: #11181a; }
+.zoom button:hover { background: #1d2829; }
+.zoom button:disabled { color: #5f6a67; cursor: default; background: #11181a; }
+.message { position: absolute; inset: 0; margin: auto; padding: 24px; max-width: 34ch; height: fit-content; color: var(--quiet); text-align: center; }
+
+/* Lines and dots keep their size on screen at every zoom. */
+.city, .bridge line { vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.city { fill: none; stroke: #4c5957; stroke-width: 1; pointer-events: none; }
+.bridge { cursor: pointer; }
+.bridge .hit { stroke: transparent; stroke-width: 14; }
+.bridge .deck { stroke: var(--open); stroke-width: 3; }
+.bridge.closed .deck { stroke: #e06a6a; stroke-dasharray: 1 4; opacity: .9; }
+.bridge:hover .deck, .bridge.lit .deck { stroke: #fff; stroke-width: 5; }
+.food { r: calc(4.5px * var(--unit, 1)); fill: #fff; stroke: var(--page); stroke-width: 1.5; vector-effect: non-scaling-stroke; cursor: pointer; }
+.food:hover { fill: #e06a6a; }
+
+.panel { overflow-y: auto; padding: 28px 24px 28px 0; }
+h1 { font-size: 24px; line-height: 1.2; margin: 0 0 12px; text-wrap: balance; }
+h2 { font-size: 15px; margin: 0; }
+p { margin: 0 0 12px; }
+section { border-top: 1px solid var(--line); padding: 16px 0; }
+.limits, .hint, .credit { color: var(--quiet); }
+.hint, .credit { font-size: 13px; }
+.heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+button {
+  font: inherit; font-size: 13px; color: var(--text); background: transparent;
+  border: 1px solid #45514f; border-radius: 6px; padding: 5px 12px; cursor: pointer;
+}
+button:hover { background: #182021; }
+:focus-visible { outline: 2px solid var(--slime); outline-offset: 2px; }
+
+ul { list-style: none; margin: 0; padding: 0; }
+#bridges { --row: 28.5px; min-height: calc(16 * var(--row)); } /* 16 bridges */
+li { height: var(--row); }
+li label {
+  display: grid; grid-template-columns: 18px 1fr 84px; align-items: center; gap: 8px;
+  padding: 3px 0; cursor: pointer;
+}
+li label:hover { color: #fff; }
+input { accent-color: var(--slime); margin: 0; }
+li.closed .name { color: var(--quiet); text-decoration: line-through; }
+.bar { height: 6px; background: #161d1e; border-radius: 3px; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--slime); transition: width .4s; }
+#sliders { display: grid; gap: 12px; align-content: start; margin: 12px 0; min-height: 206px; } /* 4 sliders */
+.slider { display: grid; gap: 4px; }
+.slider input { width: 100%; }
+.buttons { display: flex; gap: 8px; margin-top: 16px; }
+
+@media (max-width: 800px) {
+  main { display: block; height: auto; }
+  .map { height: auto; width: 100%; aspect-ratio: 0.92; } /* the shape of the city */
+  .panel { padding: 20px; }
+  #bridges { --row: 36.5px; }
+  li label { padding: 7px 0; }
+}
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
