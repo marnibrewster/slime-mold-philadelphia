@@ -1,4 +1,4 @@
-import { height, width } from './geo';
+import { height, width, type Point } from './geo';
 
 /**
  * WHICH PART OF THE MAP IS ON SCREEN. Zooming only changes the picture: the slime
@@ -107,6 +107,13 @@ export function createView(
   return {
     zoom,
     showAll,
+    /** Center a spot on the map, zoomed so this many cells fit across. */
+    showPlace(at: Point, across: number) {
+      view.unit = across / Math.min(box.width, box.height);
+      view.x = at.x - (box.width * view.unit) / 2;
+      view.y = at.y - (box.height * view.unit) / 2;
+      update();
+    },
     dragging: () => fingers.size > 0 && moved >= 5,
     /** The spot on the map under the pointer, in cells. */
     under(event: MouseEvent) {

@@ -1,8 +1,10 @@
 import { bridges } from './bridges';
 import { startingFoods } from './foods';
 import highways from './highways.json';
+import railLines from './rail-lines.json';
+import stations from './stations.json';
 import { createSimulation, type Settings } from './gpu';
-import { bridgeLines, cityRings, nearestStreet, pathData, project } from './geo';
+import { bridgeLines, cityRings, nearestStreet, pathData, project, type LonLat } from './geo';
 import type { FromNetwork, ToNetwork } from './network.worker';
 import { createView } from './view';
 
@@ -28,7 +30,10 @@ let speed = 1; // steps in each 60th of a second
 
 // ---- What the visitor can change ----
 const open = bridges.map(() => true);
-let foods: { name: string; x: number; y: number }[] = []; // filled in when the map is ready
+type Food = { name: string; x: number; y: number; set: string };
+let foods: Food[] = []; // filled in when the map is ready
+// The groups of food with a checkbox. The rest is what the visitor adds.
+const foodSets: Record<string, { name: string; at: number[] }[]> = { picked: startingFoods, ...stations };
 let paused = false;
 
 const $ = <T extends Element>(selector: string) => document.querySelector<T>(selector)!;
@@ -73,10 +78,18 @@ type MapReady = Extract<FromNetwork, { cells: unknown }>;
 let mapIsReady: (map: MapReady) => void;
 const mapReady = new Promise<MapReady>((resolve) => (mapIsReady = resolve));
 let cells: Uint8Array | null = null;
+let hasGhost = false; // is there an old network to compare with yet?
 let simulation: Awaited<ReturnType<typeof createSimulation>> = null;
 let flow = { shares: [] as number[], steps: 0, settled: false };
 network.addEventListener('message', ({ data }: MessageEvent<FromNetwork>) => {
   if ('cells' in data) return mapIsReady(data);
+  if ('ghost' in data) {
+    simulation?.setGhost(data.ghost);
+    hasGhost = data.ghost !== null;
+    showKey();
+    redraw = true;
+    return;
+  }
   simulation?.setScent(data.smell);
   flow = { shares: data.shares, steps: data.steps, settled: data.settled };
   data.shares.forEach((share, n) => {
@@ -102,6 +115,9 @@ function svg(tag: string, attributes: Record<string, string | number>) {
 overlay.append(svg('path', { class: 'city', d: `${pathData(cityRings)}Z` }));
 // Highways are only there to help people find their way; the slime mold can't use them.
 overlay.append(svg('path', { class: 'highway', d: pathData(highways) }));
+for (const [kind, lines] of Object.entries(railLines)) {
+  overlay.append(svg('path', { class: `line ${kind}`, d: pathData(lines) }));
+}
 
 // A small label with the name of what's under the pointer.
 function showName(target: Element, text: string) {
@@ -141,6 +157,8 @@ const decks = bridges.map((bridge, n) => {
 const foodLayer = svg('g', {});
 overlay.append(foodLayer);
 function drawFoods() {
+  overlay.classList.toggle('many', foods.length > 60);
+  showSets();
   foodLayer.replaceChildren(
     ...foods.map((food) => {
       const dot = svg('circle', { class: 'food', cx: food.x, cy: food.y });
@@ -166,10 +184,91 @@ overlay.addEventListener('click', (event) => {
   if (tapped) return hideName(); // a tap elsewhere just puts the name away
   const street = cells && nearestStreet(cells, view.under(event));
   if (!street) return;
-  foods.push({ name: 'Your food', ...street });
+  foods.push({ name: 'Your food', set: 'yours', ...street });
+  reveal('food');
   drawFoods();
   updateMap();
 });
+
+// ---- Groups of food ----
+const setBoxes = document.querySelectorAll<HTMLInputElement>('#sets input');
+/** Checked when the whole group is on the map, a dash when only part of it is. */
+function showSets() {
+  setBoxes.forEach((box) => {
+    const here = foods.filter((food) => food.set === box.value).length;
+    box.checked = here === foodSets[box.value].length;
+    box.indeterminate = here > 0 && !box.checked;
+  });
+  $<HTMLButtonElement>('#no-food').disabled = foods.length === 0;
+  showKey();
+}
+function changeSet(set: string, add: boolean) {
+  foods = foods.filter((food) => food.set !== set);
+  if (add && cells) {
+    for (const { name, at } of foodSets[set]) {
+      const place = project(at as LonLat);
+      foods.push({ name, set, ...(nearestStreet(cells, place) ?? place) }); // food sits on a street
+    }
+  }
+}
+setBoxes.forEach((box) =>
+  box.addEventListener('change', () => {
+    if (!cells) return; // still loading: it's read when the map is ready
+    changeSet(box.value, box.checked);
+    if (box.checked) reveal('food');
+    drawFoods();
+    updateMap();
+  }),
+);
+$('#no-food').addEventListener('click', () => {
+  foods = [];
+  drawFoods();
+  updateMap();
+});
+
+// ---- The legend, which switches layers on and off ----
+const layerBoxes = Object.fromEntries(
+  [...document.querySelectorAll<HTMLInputElement>('#layers [type=checkbox]')].map((box) => [box.value, box]),
+);
+/** Grey out whatever isn't on the map right now: switched off, or nothing there to show. */
+function showKey() {
+  const there: Record<string, boolean> = {
+    food: foods.length > 0 || !cells,
+    mold: foods.length > 1 || !cells,
+    open: open.some(Boolean),
+    closed: !open.every(Boolean),
+    ghost: hasGhost,
+  };
+  for (const [layer, box] of Object.entries(layerBoxes)) {
+    box.parentElement!.classList.toggle('off', !box.checked || there[layer] === false);
+  }
+}
+function showLayers() {
+  for (const [layer, box] of Object.entries(layerBoxes)) overlay.classList.toggle(`no-${layer}`, !box.checked);
+  simulation?.showMold(layerBoxes.mold.checked);
+  simulation?.showGhost(layerBoxes.ghost.checked);
+  showKey();
+  redraw = true;
+}
+/** Switch a layer back on when the visitor changes something in it, so they see what they did. */
+function reveal(layer: string) {
+  if (layerBoxes[layer].checked) return;
+  layerBoxes[layer].checked = true;
+  showLayers();
+}
+const colorBoxes = document.querySelectorAll<HTMLInputElement>('#layers [type=color]');
+function showColors() {
+  colorBoxes.forEach(({ id, value }) => {
+    const layer = id.replace('color-', '');
+    if (layer === 'ghost') simulation?.setGhostColor(value);
+    else document.documentElement.style.setProperty(`--${layer}`, value);
+  });
+  redraw = true;
+}
+Object.values(layerBoxes).forEach((box) => box.addEventListener('change', showLayers));
+colorBoxes.forEach((box) => box.addEventListener('input', showColors));
+showLayers();
+showColors();
 
 // ---- The panel ----
 $('#info').addEventListener('click', () => {
@@ -203,14 +302,17 @@ function showBridges() {
     decks[n].classList.toggle('closed', !isOpen);
   });
   $('#all').textContent = open.some(Boolean) ? 'Close all' : 'Open all';
+  showKey();
 }
 function setBridge(n: number, isOpen: boolean) {
   open[n] = isOpen;
+  reveal(isOpen ? 'open' : 'closed');
   showBridges();
   updateMap();
 }
 $('#all').addEventListener('click', () => {
   open.fill(!open.some(Boolean));
+  reveal(open[0] ? 'open' : 'closed');
   showBridges();
   updateMap();
 });
@@ -239,6 +341,36 @@ $('#restart').addEventListener('click', () => {
   tell({ restart: true });
   simulation?.restart();
 });
+
+// ---- The welcome popup ----
+const welcome = $<HTMLDialogElement>('#welcome');
+const seen = 'slime-mold-welcome';
+$('#how').addEventListener('click', () => welcome.showModal());
+$('#explore').addEventListener('click', () => welcome.close());
+welcome.addEventListener('click', (event) => {
+  if (event.target === welcome) welcome.close(); // outside the box
+});
+welcome.addEventListener('close', () => {
+  try {
+    localStorage.setItem(seen, 'yes');
+  } catch {} // private windows may not allow it; then it just shows again next time
+});
+$('#demo').addEventListener('click', () => {
+  welcome.close();
+  const n = bridges.findIndex((bridge) => bridge.name === 'Market Street');
+  const { x1, y1, x2, y2 } = bridgeLines[n];
+  $('#map').scrollIntoView({ block: 'nearest' });
+  view.showPlace({ x: (x1 + x2) / 2, y: (y1 + y2) / 2 }, 700);
+  reveal('mold');
+  setBridge(n, false);
+  // The map moves on the next frame and hides the label, so wait for the one after.
+  requestAnimationFrame(() => requestAnimationFrame(() => showName(decks[n], 'Market Street is closed. Watch the paths move.')));
+});
+let firstVisit = true;
+try {
+  firstVisit = !localStorage.getItem(seen);
+} catch {}
+if (firstVisit) welcome.showModal();
 
 // ---- Go ----
 showBridges();
@@ -290,10 +422,9 @@ requestAnimationFrame(loop);
 
 simulation = await createSimulation(canvas, mapReady);
 cells = (await mapReady).cells;
-foods = startingFoods.map((food) => {
-  const at = project(food.at);
-  return { name: food.name, ...(nearestStreet(cells!, at) ?? at) }; // food sits on a street
-});
+showLayers();
+showColors();
+setBoxes.forEach((box) => changeSet(box.value, box.checked)); // whatever was ticked while loading
 drawFoods();
 updateMap();
 if (!simulation) {

@@ -17,8 +17,10 @@ struct Settings {
   wander: f32,
   fullness: f32,
   regrowth: f32,
-  view: vec4f, // what part of the map to draw: left, top, cells per pixel
+  view: vec4f, // what part of the map to draw: left, top, cells per pixel, 1 to show the ghost
   closed: u32, // one bit for each bridge, 1 when it's closed
+  ghostColor: u32, // red, green and blue, one byte each
+  showMold: u32, // 0 to hide the slime mold; it keeps growing
 }
 
 // What's in a cell. Four cells are packed into each number; geo.ts says what the bits mean.

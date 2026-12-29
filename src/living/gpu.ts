@@ -54,6 +54,7 @@ export async function createSimulation(
   const cells = buffer(cellBytes.byteLength, STORAGE | COPY_DST);
   device.queue.writeBuffer(cells, 0, cellBytes);
   const deposits = buffer(cellCount * 4, STORAGE | COPY_DST);
+  const ghost = buffer(Math.ceil(cellCount / 4) * 4, STORAGE | COPY_DST);
   const streetList = buffer(streetCells.byteLength, STORAGE | COPY_DST);
   device.queue.writeBuffer(streetList, 0, streetCells);
 
@@ -80,12 +81,15 @@ export async function createSimulation(
   const turns = [0, 1].map((now) => ({
     agents: bind(agentPipeline, [settingsBuffer, agents, trails[now], scent, cells, deposits, streetList]),
     trail: bind(trailPipeline, [settingsBuffer, trails[now], trails[1 - now], cells, deposits, scent, streetList]),
-    draw: bind(drawPipeline, [settingsBuffer, trails[now], cells]),
+    draw: bind(drawPipeline, [settingsBuffer, trails[now], cells, ghost]),
   }));
 
   let turn = 0;
   let stepCount = 0;
   let closed = 0;
+  let showGhost = true;
+  let ghostColor = 0;
+  let showMold = true;
   let foodCells: number[] = [];
   let waiting = 0; // frames sent to the GPU that aren't finished
 
@@ -95,14 +99,29 @@ export async function createSimulation(
     new Float32Array(data, 16, 16).set([
       s.sensorDistance, s.sensorAngle, s.turnAngle, s.speed, s.deposit, s.diffuse,
       s.decay, s.scentStrength, s.foodAmount, s.wander, s.fullness, s.regrowth,
-      view.x, view.y, view.unit, 0,
+      view.x, view.y, view.unit, showGhost ? 1 : 0,
     ]);
-    new Uint32Array(data, 80, 1)[0] = closed;
+    new Uint32Array(data, 80, 3).set([closed, ghostColor, showMold ? 1 : 0]);
     device.queue.writeBuffer(settingsBuffer, 0, data);
   }
 
   return {
     device,
+
+    /** The network as it was before the last change, or null for none. */
+    setGhost(old: Uint8Array<ArrayBuffer> | null) {
+      if (old) return device.queue.writeBuffer(ghost, 0, old);
+      const encoder = device.createCommandEncoder();
+      encoder.clearBuffer(ghost);
+      device.queue.submit([encoder.finish()]);
+    },
+    showGhost: (show: boolean) => (showGhost = show),
+    showMold: (show: boolean) => (showMold = show),
+    /** A color like "#5b8fd6". The GPU reads the bytes from the other end, so red goes last. */
+    setGhostColor(hex: string) {
+      const [r, g, b] = [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16));
+      ghostColor = r | (g << 8) | (b << 16);
+    },
 
     setBridges(open: boolean[]) {
       closed = open.reduce((bits, isOpen, n) => (isOpen ? bits : bits | (1 << n)), 0);

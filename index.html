@@ -43,44 +43,64 @@
             Slime mold is a single-celled organism with no brain. It spreads out looking for food,
             keeps the paths that work and lets the rest wither. What might it build in Philadelphia?
           </p>
-          <p>
-            Open and close bridges to see the impact on routing.
-            Slime mold can only grow along the city's streets.
-            Click the map to add / remove food.
-            Scroll or pinch to zoom, and drag to move around.
-          </p>
           <p class="limits">
             This is a model of slime mold. It doesn't show real routes, riders or traffic.
           </p>
-          <ul class="key" aria-label="What's on the map">
-            <li><i class="dot"></i>Food</li>
-            <li><i class="mold"></i>Slime mold</li>
-            <li><i class="deck"></i>Bridge</li>
-            <li><i class="deck shut"></i>Closed bridge</li>
-            <li><i class="highway"></i>Highway (it can't grow here)</li>
-          </ul>
-          <p class="hint">
-            The food spots were placed by hand, to give the slime mold something to connect.
-            Add or remove some and you'll get a different network.
-          </p>
+          <button id="how" type="button">How to play</button>
 
+          <!-- The legend, which also switches layers on and off. What isn't on the map right now is
+               greyed out (class "off"), so this never changes size. -->
           <section>
-            <div class="heading">
-              <h2><button class="fold" type="button" aria-expanded="true" aria-controls="bridge-list">Bridges</button></h2>
-              <button id="all" type="button">Close all</button>
-            </div>
-            <div id="bridge-list">
-              <p class="hint">Bars show each bridge's share of the flow across the river.</p>
-              <ul id="bridges"></ul>
-            </div>
+            <h2>On the map</h2>
+            <p class="hint">Check what you want to see. Click a colored square to change its color.</p>
+            <ul class="key" id="layers">
+              <li><input type="checkbox" id="layer-food" value="food" checked /><i class="dot"></i><label for="layer-food">Food</label></li>
+              <li><input type="checkbox" id="layer-mold" value="mold" checked /><i class="mold"></i><label for="layer-mold">Slime mold</label></li>
+              <li><input type="checkbox" id="layer-open" value="open" checked /><i class="deck"></i><label for="layer-open">Open bridges</label></li>
+              <li><input type="checkbox" id="layer-closed" value="closed" checked /><i class="deck shut"></i><label for="layer-closed">Closed bridges</label></li>
+              <li><input type="checkbox" id="layer-highway" value="highway" checked /><i class="highway"></i><label for="layer-highway">Highways</label></li>
+              <li class="wide"><input type="checkbox" id="layer-ghost" value="ghost" checked /><input type="color" id="color-ghost" value="#5b8fd6" aria-label="Color for Paths before your last change" /><label for="layer-ghost">Paths before your last change</label></li>
+              <li class="wide caption">SEPTA's real rail lines</li>
+              <li><input type="checkbox" id="layer-rail" value="rail" /><input type="color" id="color-rail" value="#45b8a6" aria-label="Color for Regional Rail" /><label for="layer-rail">Regional Rail</label></li>
+              <li><input type="checkbox" id="layer-subway" value="subway" /><input type="color" id="color-subway" value="#a78bfa" aria-label="Color for Subway and El" /><label for="layer-subway">Subway and El</label></li>
+              <li><input type="checkbox" id="layer-trolley" value="trolley" /><input type="color" id="color-trolley" value="#e48ac0" aria-label="Color for Trolleys" /><label for="layer-trolley">Trolleys</label></li>
+          </ul>
           </section>
 
           <section>
-            <h2>Slime mold</h2>
-            <div id="sliders"></div>
-            <div class="buttons">
-              <button id="pause" type="button">Pause</button>
-              <button id="restart" type="button">Start over</button>
+            <h2>Change the paths</h2>
+
+            <div class="heading">
+              <h3>Feed it</h3>
+              <button id="no-food" type="button">Remove all</button>
+            </div>
+            <p class="hint">Click the map to add food. Click a dot to remove it.</p>
+            <div class="choices" id="sets">
+              <label><input type="checkbox" value="picked" checked />Spots I picked by hand</label>
+              <label><input type="checkbox" value="rail" />Regional Rail stations</label>
+              <label><input type="checkbox" value="subway" />Subway and El stations</label>
+              <label><input type="checkbox" value="trolley" />Main trolley stops</label>
+              <label><input type="checkbox" value="indego" />Indego bike share stations</label>
+            </div>
+
+            <div class="heading">
+              <h3>Close a bridge</h3>
+              <button id="all" type="button">Close all</button>
+            </div>
+            <p class="hint">Click an orange bridge on the map, or use the list.</p>
+            <button class="fold" type="button" aria-expanded="false" aria-controls="bridge-list">All 16 bridges</button>
+            <div id="bridge-list" hidden>
+              <p class="hint">Bars show each bridge's share of the flow across the river.</p>
+              <ul id="bridges"></ul>
+            </div>
+
+            <h3 class="folding"><button class="fold" type="button" aria-expanded="true" aria-controls="controls">Slime controls</button></h3>
+            <div id="controls">
+              <div id="sliders"></div>
+              <div class="buttons">
+                <button id="pause" type="button">Pause</button>
+                <button id="restart" type="button">Start over</button>
+            </div>
             </div>
           </section>
 
@@ -112,6 +132,9 @@
                 This virtual model doesn't know about traffic, hills, safety, or where people need to go.
                 A quiet block and a six-lane road differ only in length.
                 Highways are drawn to help you find your way, but the mold can't use them.
+                It also can't use the rail lines: it connects the stations by street. The map stops at the
+                city limits, so it misses the suburban half of Regional Rail. The airport terminals are
+                left out too, because no connected streets reach them in the city's data.
               </p>
               <h3>References</h3>
               <p>
@@ -119,10 +142,27 @@
                 <a href="https://doi.org/10.1126/science.1177894" target="_blank" rel="noopener noreferrer">Tero and others (2010)</a>, the Tokyo study, for the tubes, and
                 <a href="https://doi.org/10.1162/artl.2010.16.2.16202" target="_blank" rel="noopener noreferrer">Jones (2010)</a> for the particles.
               </p>
+              <h3>Data</h3>
+              <p class="credit">City outline, rivers, streets and highways: 
+                <a href="https://data-phl.opendata.arcgis.com/" target="_blank" rel="noopener noreferrer">Philadelphia open data.</a>
+                Stations and rail lines:
+                <a href="https://data-septa.opendata.arcgis.com/" target="_blank" rel="noopener noreferrer">SEPTA open data.</a>
+                Bike share stations, December 2026:
+                <a href="https://www.rideindego.com/about/data/" target="_blank" rel="noopener noreferrer">Indego data.</a>
+                Trolley stops are the busiest ones, spaced apart. Nearby Indego stations are grouped.
+                My hand-picked spots are stand-ins.
+              </p>
+              <h3>Feedback</h3>
               <p>
                 Do you have some feedback for me? Questions, comments, suggestions, requests are great:
                 <a href="https://docs.google.com/forms/d/e/1FAIpQLSfW5s4O3Idc4IVKccwEuXIWfBPZ4Tgvd2a15q1DECvuoGRCFg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">
                   google form
+                </a>
+              </p>
+              <h3>Find me</h3>
+              <p>
+                <a href="https://marnibrewster.com" target="_blank" rel="noopener noreferrer">
+                  My website
                 </a>
               </p>
               <p>
@@ -131,14 +171,25 @@
                 </a>
               </p>
             </div>
-          </section>
-          <p class="credit">City outline, rivers, streets and highways: 
-            <a href="https://data-phl.opendata.arcgis.com/" target="_blank" rel="noopener noreferrer">Philadelphia open data.</a>
-            Food points are stand-ins.
-          </p>
+          </section>          
         </div>
       </div>
     </main>
+    <!-- Opens by itself on a first visit, and from the "How to play" button. -->
+    <dialog id="welcome" aria-labelledby="welcome-title">
+      <h2 id="welcome-title">Change what the slime mold builds</h2>
+      <p>The yellow paths are slime mold, growing along Philadelphia's streets to connect its food.</p>
+      <ul>
+        <li><i class="dot"></i><span><b>Feed it.</b> Click the map to add food, or add every subway station at once.</span></li>
+        <li><i class="deck"></i><span><b>Close a bridge.</b> Click an orange bridge and the paths find another way.</span></li>
+        <li><i class="rail"></i><span><b>Switch layers.</b> Show SEPTA's real rail lines next to its paths.</span></li>
+      </ul>
+      <p class="limits">Scroll or pinch to zoom, drag to move. It's a model, not real routes.</p>
+      <div class="buttons">
+        <button id="demo" class="main" type="button">Close a bridge for me</button>
+        <button id="explore" type="button">Let me explore</button>
+      </div>
+    </dialog>
     <script type="module" src="/src/living/main.ts"></script>
   </body>
 </html>

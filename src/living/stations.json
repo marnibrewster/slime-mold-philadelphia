@@ -1,0 +1,1501 @@
+{
+ "rail": [
+  {
+   "name": "Eastwick",
+   "at": [
+    -75.24498,
+    39.89165
+   ]
+  },
+  {
+   "name": "Chestnut Hill East",
+   "at": [
+    -75.20776,
+    40.08104
+   ]
+  },
+  {
+   "name": "Germantown",
+   "at": [
+    -75.17193,
+    40.03784
+   ]
+  },
+  {
+   "name": "Gravers",
+   "at": [
+    -75.20184,
+    40.07746
+   ]
+  },
+  {
+   "name": "Mount Airy",
+   "at": [
+    -75.19104,
+    40.06526
+   ]
+  },
+  {
+   "name": "Sedgwick",
+   "at": [
+    -75.18512,
+    40.06282
+   ]
+  },
+  {
+   "name": "Stenton",
+   "at": [
+    -75.17883,
+    40.06056
+   ]
+  },
+  {
+   "name": "Washington Lane",
+   "at": [
+    -75.17153,
+    40.05106
+   ]
+  },
+  {
+   "name": "Wister",
+   "at": [
+    -75.16147,
+    40.03618
+   ]
+  },
+  {
+   "name": "Wyndmoor",
+   "at": [
+    -75.19674,
+    40.07344
+   ]
+  },
+  {
+   "name": "Allen Lane",
+   "at": [
+    -75.19493,
+    40.05746
+   ]
+  },
+  {
+   "name": "Carpenter",
+   "at": [
+    -75.19162,
+    40.05093
+   ]
+  },
+  {
+   "name": "Chelten Avenue",
+   "at": [
+    -75.1811,
+    40.02996
+   ]
+  },
+  {
+   "name": "Chestnut Hill West",
+   "at": [
+    -75.20851,
+    40.07623
+   ]
+  },
+  {
+   "name": "Highland",
+   "at": [
+    -75.21113,
+    40.07035
+   ]
+  },
+  {
+   "name": "North Philadelphia",
+   "at": [
+    -75.15658,
+    39.99721
+   ]
+  },
+  {
+   "name": "Queen Lane",
+   "at": [
+    -75.17807,
+    40.02326
+   ]
+  },
+  {
+   "name": "St. Martins",
+   "at": [
+    -75.20453,
+    40.0658
+   ]
+  },
+  {
+   "name": "Tulpehocken",
+   "at": [
+    -75.18696,
+    40.03512
+   ]
+  },
+  {
+   "name": "Upsal",
+   "at": [
+    -75.19018,
+    40.04238
+   ]
+  },
+  {
+   "name": "Bala",
+   "at": [
+    -75.22776,
+    40.00104
+   ]
+  },
+  {
+   "name": "Wynnefield Avenue",
+   "at": [
+    -75.22565,
+    39.99021
+   ]
+  },
+  {
+   "name": "Cheltenham",
+   "at": [
+    -75.09287,
+    40.05787
+   ]
+  },
+  {
+   "name": "Fox Chase",
+   "at": [
+    -75.08352,
+    40.07591
+   ]
+  },
+  {
+   "name": "Olney",
+   "at": [
+    -75.12251,
+    40.0334
+   ]
+  },
+  {
+   "name": "Ryers",
+   "at": [
+    -75.08673,
+    40.06365
+   ]
+  },
+  {
+   "name": "30th Street Station",
+   "at": [
+    -75.18181,
+    39.95652
+   ]
+  },
+  {
+   "name": "Fern Rock T.C.",
+   "at": [
+    -75.13481,
+    40.04088
+   ]
+  },
+  {
+   "name": "Jefferson",
+   "at": [
+    -75.15837,
+    39.95264
+   ]
+  },
+  {
+   "name": "North Broad",
+   "at": [
+    -75.15371,
+    39.99188
+   ]
+  },
+  {
+   "name": "Suburban Station",
+   "at": [
+    -75.16747,
+    39.95399
+   ]
+  },
+  {
+   "name": "Temple University",
+   "at": [
+    -75.14953,
+    39.98148
+   ]
+  },
+  {
+   "name": "Penn Medicine",
+   "at": [
+    -75.18993,
+    39.9482
+   ]
+  },
+  {
+   "name": "Wayne Junction",
+   "at": [
+    -75.15995,
+    40.02242
+   ]
+  },
+  {
+   "name": "Allegheny",
+   "at": [
+    -75.16543,
+    40.00386
+   ]
+  },
+  {
+   "name": "East Falls",
+   "at": [
+    -75.19204,
+    40.01141
+   ]
+  },
+  {
+   "name": "Ivy Ridge",
+   "at": [
+    -75.23547,
+    40.03409
+   ]
+  },
+  {
+   "name": "Manayunk",
+   "at": [
+    -75.22497,
+    40.02679
+   ]
+  },
+  {
+   "name": "Wissahickon",
+   "at": [
+    -75.21021,
+    40.01657
+   ]
+  },
+  {
+   "name": "49th Street",
+   "at": [
+    -75.21644,
+    39.94361
+   ]
+  },
+  {
+   "name": "Angora",
+   "at": [
+    -75.23853,
+    39.94483
+   ]
+  },
+  {
+   "name": "Overbrook",
+   "at": [
+    -75.24984,
+    39.9899
+   ]
+  },
+  {
+   "name": "Bridesburg",
+   "at": [
+    -75.06994,
+    40.01069
+   ]
+  },
+  {
+   "name": "Holmesburg Junction",
+   "at": [
+    -75.02368,
+    40.03275
+   ]
+  },
+  {
+   "name": "North Philadelphia",
+   "at": [
+    -75.15527,
+    39.99727
+   ]
+  },
+  {
+   "name": "Tacony",
+   "at": [
+    -75.03903,
+    40.02324
+   ]
+  },
+  {
+   "name": "Torresdale",
+   "at": [
+    -74.9845,
+    40.0544
+   ]
+  },
+  {
+   "name": "Forest Hills",
+   "at": [
+    -75.02092,
+    40.12782
+   ]
+  },
+  {
+   "name": "Somerton",
+   "at": [
+    -75.01203,
+    40.13063
+   ]
+  }
+ ],
+ "subway": [
+  {
+   "name": "NRG",
+   "at": [
+    -75.17394,
+    39.90543
+   ]
+  },
+  {
+   "name": "Oregon",
+   "at": [
+    -75.17134,
+    39.91682
+   ]
+  },
+  {
+   "name": "Snyder",
+   "at": [
+    -75.16968,
+    39.92439
+   ]
+  },
+  {
+   "name": "Tasker-Morris",
+   "at": [
+    -75.1685,
+    39.92985
+   ]
+  },
+  {
+   "name": "Ellsworth-Federal",
+   "at": [
+    -75.16713,
+    39.93619
+   ]
+  },
+  {
+   "name": "Lombard-South",
+   "at": [
+    -75.1654,
+    39.94409
+   ]
+  },
+  {
+   "name": "Walnut-Locust",
+   "at": [
+    -75.16438,
+    39.9488
+   ]
+  },
+  {
+   "name": "City Hall",
+   "at": [
+    -75.16359,
+    39.95239
+   ]
+  },
+  {
+   "name": "Race-Vine",
+   "at": [
+    -75.1626,
+    39.95701
+   ]
+  },
+  {
+   "name": "Spring Garden",
+   "at": [
+    -75.16143,
+    39.96244
+   ]
+  },
+  {
+   "name": "Fairmount",
+   "at": [
+    -75.16046,
+    39.96698
+   ]
+  },
+  {
+   "name": "Girard",
+   "at": [
+    -75.15944,
+    39.97147
+   ]
+  },
+  {
+   "name": "Cecil B. Moore",
+   "at": [
+    -75.15788,
+    39.97868
+   ]
+  },
+  {
+   "name": "Susquehanna-Dauphin",
+   "at": [
+    -75.15604,
+    39.98707
+   ]
+  },
+  {
+   "name": "North Philadelphia",
+   "at": [
+    -75.15451,
+    39.99411
+   ]
+  },
+  {
+   "name": "Allegheny",
+   "at": [
+    -75.15288,
+    40.0016
+   ]
+  },
+  {
+   "name": "Erie",
+   "at": [
+    -75.15121,
+    40.00925
+   ]
+  },
+  {
+   "name": "Hunting Park",
+   "at": [
+    -75.14929,
+    40.01802
+   ]
+  },
+  {
+   "name": "Wyoming",
+   "at": [
+    -75.14787,
+    40.02456
+   ]
+  },
+  {
+   "name": "Logan",
+   "at": [
+    -75.14669,
+    40.02991
+   ]
+  },
+  {
+   "name": "Olney Transportation Center",
+   "at": [
+    -75.14469,
+    40.03906
+   ]
+  },
+  {
+   "name": "Fern Rock Transportation Center",
+   "at": [
+    -75.13679,
+    40.04185
+   ]
+  },
+  {
+   "name": "Chinatown",
+   "at": [
+    -75.1531,
+    39.95538
+   ]
+  },
+  {
+   "name": "8th Street",
+   "at": [
+    -75.15375,
+    39.95115
+   ]
+  },
+  {
+   "name": "Millbourne",
+   "at": [
+    -75.2524,
+    39.96443
+   ]
+  },
+  {
+   "name": "63rd Street",
+   "at": [
+    -75.24676,
+    39.96271
+   ]
+  },
+  {
+   "name": "60th Street",
+   "at": [
+    -75.24073,
+    39.96197
+   ]
+  },
+  {
+   "name": "56th Street",
+   "at": [
+    -75.23284,
+    39.96099
+   ]
+  },
+  {
+   "name": "52nd Street",
+   "at": [
+    -75.22488,
+    39.96001
+   ]
+  },
+  {
+   "name": "46th Street",
+   "at": [
+    -75.21401,
+    39.95865
+   ]
+  },
+  {
+   "name": "40th Street",
+   "at": [
+    -75.20196,
+    39.95716
+   ]
+  },
+  {
+   "name": "34th Street",
+   "at": [
+    -75.19146,
+    39.95584
+   ]
+  },
+  {
+   "name": "30th Street",
+   "at": [
+    -75.18328,
+    39.95484
+   ]
+  },
+  {
+   "name": "15th Street",
+   "at": [
+    -75.16526,
+    39.95258
+   ]
+  },
+  {
+   "name": "13th Street",
+   "at": [
+    -75.16145,
+    39.9521
+   ]
+  },
+  {
+   "name": "11th Street",
+   "at": [
+    -75.15832,
+    39.95172
+   ]
+  },
+  {
+   "name": "8th Street",
+   "at": [
+    -75.15358,
+    39.95113
+   ]
+  },
+  {
+   "name": "5th Street",
+   "at": [
+    -75.1489,
+    39.95055
+   ]
+  },
+  {
+   "name": "2nd Street",
+   "at": [
+    -75.14375,
+    39.94989
+   ]
+  },
+  {
+   "name": "Spring Garden",
+   "at": [
+    -75.14041,
+    39.9605
+   ]
+  },
+  {
+   "name": "Girard",
+   "at": [
+    -75.1362,
+    39.96888
+   ]
+  },
+  {
+   "name": "Berks",
+   "at": [
+    -75.13349,
+    39.97863
+   ]
+  },
+  {
+   "name": "York-Dauphin",
+   "at": [
+    -75.13201,
+    39.98547
+   ]
+  },
+  {
+   "name": "Huntingdon",
+   "at": [
+    -75.12739,
+    39.98883
+   ]
+  },
+  {
+   "name": "Somerset",
+   "at": [
+    -75.12257,
+    39.99146
+   ]
+  },
+  {
+   "name": "Allegheny",
+   "at": [
+    -75.11338,
+    39.99649
+   ]
+  },
+  {
+   "name": "Tioga",
+   "at": [
+    -75.10647,
+    40.0003
+   ]
+  },
+  {
+   "name": "Erie-Torresdale",
+   "at": [
+    -75.09634,
+    40.00584
+   ]
+  },
+  {
+   "name": "Church",
+   "at": [
+    -75.08875,
+    40.01096
+   ]
+  },
+  {
+   "name": "Arrott Transportation Center",
+   "at": [
+    -75.08396,
+    40.0165
+   ]
+  },
+  {
+   "name": "Frankford Transportation Center",
+   "at": [
+    -75.07788,
+    40.02299
+   ]
+  }
+ ],
+ "trolley": [
+  {
+   "name": "15th St/City Hall",
+   "at": [
+    -75.16534,
+    39.95267
+   ]
+  },
+  {
+   "name": "Drexel Station at 30th St",
+   "at": [
+    -75.18317,
+    39.9549
+   ]
+  },
+  {
+   "name": "40th St Portal",
+   "at": [
+    -75.20334,
+    39.9496
+   ]
+  },
+  {
+   "name": "Girard Av & Broad St",
+   "at": [
+    -75.15927,
+    39.9715
+   ]
+  },
+  {
+   "name": "Girard Av & Front St",
+   "at": [
+    -75.13607,
+    39.9689
+   ]
+  },
+  {
+   "name": "Girard Av & 52nd St",
+   "at": [
+    -75.22579,
+    39.97147
+   ]
+  },
+  {
+   "name": "Girard Av & 29th St",
+   "at": [
+    -75.18336,
+    39.97458
+   ]
+  },
+  {
+   "name": "Woodland Av & 49th St",
+   "at": [
+    -75.21259,
+    39.94096
+   ]
+  },
+  {
+   "name": "Elmwood Av & 73rd St",
+   "at": [
+    -75.24173,
+    39.91434
+   ]
+  },
+  {
+   "name": "36th St Portal",
+   "at": [
+    -75.19423,
+    39.95545
+   ]
+  },
+  {
+   "name": "Girard Av & 7th St",
+   "at": [
+    -75.14803,
+    39.97048
+   ]
+  },
+  {
+   "name": "Elmwood Av & 62nd St",
+   "at": [
+    -75.22644,
+    39.92506
+   ]
+  },
+  {
+   "name": "Girard Av & 63rd St - MBFS",
+   "at": [
+    -75.2446,
+    39.97022
+   ]
+  },
+  {
+   "name": "Lancaster Av & 41st St",
+   "at": [
+    -75.20538,
+    39.9651
+   ]
+  },
+  {
+   "name": "63rd-Malvern",
+   "at": [
+    -75.24596,
+    39.98384
+   ]
+  },
+  {
+   "name": "Girard Av & Corinthian Av",
+   "at": [
+    -75.17023,
+    39.97289
+   ]
+  },
+  {
+   "name": "Chester Av & 58th St",
+   "at": [
+    -75.22849,
+    39.93583
+   ]
+  },
+  {
+   "name": "Richmond St & Westmoreland St Loop",
+   "at": [
+    -75.09955,
+    39.98425
+   ]
+  },
+  {
+   "name": "Baltimore Av & 50th St",
+   "at": [
+    -75.2232,
+    39.94804
+   ]
+  },
+  {
+   "name": "Girard Av & 41st St",
+   "at": [
+    -75.20627,
+    39.97397
+   ]
+  },
+  {
+   "name": "Baltimore Av & 58th St",
+   "at": [
+    -75.23994,
+    39.94599
+   ]
+  },
+  {
+   "name": "Lansdowne Av & 57th St",
+   "at": [
+    -75.23524,
+    39.97652
+   ]
+  },
+  {
+   "name": "Woodland Av & 68th St",
+   "at": [
+    -75.23837,
+    39.92282
+   ]
+  },
+  {
+   "name": "Richmond St & Cumberland St",
+   "at": [
+    -75.11804,
+    39.97433
+   ]
+  },
+  {
+   "name": "Elmwood Av & 56th St",
+   "at": [
+    -75.21771,
+    39.93117
+   ]
+  },
+  {
+   "name": "Richmond St & Cambria St",
+   "at": [
+    -75.10886,
+    39.97909
+   ]
+  },
+  {
+   "name": "Chester Av & 65th St",
+   "at": [
+    -75.24476,
+    39.92936
+   ]
+  }
+ ],
+ "indego": [
+  {
+   "name": "16th & Chestnut and 25 more nearby",
+   "at": [
+    -75.16758,
+    39.95134
+   ]
+  },
+  {
+   "name": "6th & Chestnut and 17 more nearby",
+   "at": [
+    -75.15097,
+    39.94883
+   ]
+  },
+  {
+   "name": "Rodin Museum and 14 more nearby",
+   "at": [
+    -75.1742,
+    39.9625
+   ]
+  },
+  {
+   "name": "11th & Washington and 12 more nearby",
+   "at": [
+    -75.1612,
+    39.93724
+   ]
+  },
+  {
+   "name": "33rd & Market and 10 more nearby",
+   "at": [
+    -75.18982,
+    39.95576
+   ]
+  },
+  {
+   "name": "2nd & Brown and 9 more nearby",
+   "at": [
+    -75.14099,
+    39.96304
+   ]
+  },
+  {
+   "name": "40th & Spruce and 8 more nearby",
+   "at": [
+    -75.20311,
+    39.9522
+   ]
+  },
+  {
+   "name": "21st & Catharine and 8 more nearby",
+   "at": [
+    -75.17747,
+    39.94218
+   ]
+  },
+  {
+   "name": "Broad & Snyder and 8 more nearby",
+   "at": [
+    -75.16959,
+    39.924
+   ]
+  },
+  {
+   "name": "Temple University Station and 7 more nearby",
+   "at": [
+    -75.15067,
+    39.98081
+   ]
+  },
+  {
+   "name": "11th & Poplar, John F. Street Community Center and 7 more nearby",
+   "at": [
+    -75.1547,
+    39.96892
+   ]
+  },
+  {
+   "name": "Cedar & Norris and 7 more nearby",
+   "at": [
+    -75.12764,
+    39.9768
+   ]
+  },
+  {
+   "name": "4th & Christian and 6 more nearby",
+   "at": [
+    -75.15038,
+    39.93704
+   ]
+  },
+  {
+   "name": "23rd & Master and 6 more nearby",
+   "at": [
+    -75.17362,
+    39.97647
+   ]
+  },
+  {
+   "name": "12th & Callowhill and 5 more nearby",
+   "at": [
+    -75.15821,
+    39.95924
+   ]
+  },
+  {
+   "name": "25th & Locust and 5 more nearby",
+   "at": [
+    -75.18097,
+    39.94974
+   ]
+  },
+  {
+   "name": "49th & Chester and 5 more nearby",
+   "at": [
+    -75.21606,
+    39.94367
+   ]
+  },
+  {
+   "name": "3rd & Girard and 4 more nearby",
+   "at": [
+    -75.1418,
+    39.96984
+   ]
+  },
+  {
+   "name": "29th & Dauphin and 4 more nearby",
+   "at": [
+    -75.17975,
+    39.99119
+   ]
+  },
+  {
+   "name": "44th & Haverford and 4 more nearby",
+   "at": [
+    -75.21185,
+    39.96277
+   ]
+  },
+  {
+   "name": "52nd & Larchwood, Malcolm X Park and 4 more nearby",
+   "at": [
+    -75.22637,
+    39.95225
+   ]
+  },
+  {
+   "name": "29th & Tasker and 4 more nearby",
+   "at": [
+    -75.19319,
+    39.93366
+   ]
+  },
+  {
+   "name": "2nd & Snyder and 4 more nearby",
+   "at": [
+    -75.15,
+    39.9216
+   ]
+  },
+  {
+   "name": "Dornsife Center and 3 more nearby",
+   "at": [
+    -75.19419,
+    39.96271
+   ]
+  },
+  {
+   "name": "Broad & Oxford and 3 more nearby",
+   "at": [
+    -75.15813,
+    39.97669
+   ]
+  },
+  {
+   "name": "Broad & Oregon and 3 more nearby",
+   "at": [
+    -75.17096,
+    39.91717
+   ]
+  },
+  {
+   "name": "21st & Passyunk and 3 more nearby",
+   "at": [
+    -75.1821,
+    39.92327
+   ]
+  },
+  {
+   "name": "Kelly Drive & Sedgley and 3 more nearby",
+   "at": [
+    -75.1841,
+    39.96931
+   ]
+  },
+  {
+   "name": "11th & Pine, Kahn Park and 2 more nearby",
+   "at": [
+    -75.15993,
+    39.94517
+   ]
+  },
+  {
+   "name": "University City Station and 2 more nearby",
+   "at": [
+    -75.19007,
+    39.94855
+   ]
+  },
+  {
+   "name": "Race Street Pier and 2 more nearby",
+   "at": [
+    -75.13956,
+    39.95367
+   ]
+  },
+  {
+   "name": "Broad & Pattison, BSL and 2 more nearby",
+   "at": [
+    -75.1734,
+    39.90471
+   ]
+  },
+  {
+   "name": "2nd & Norris and 2 more nearby",
+   "at": [
+    -75.13721,
+    39.98101
+   ]
+  },
+  {
+   "name": "Midvale & Cresson and 2 more nearby",
+   "at": [
+    -75.19287,
+    40.01112
+   ]
+  },
+  {
+   "name": "M.L.K. Drive, Strawberry Mansion Bridge and 2 more nearby",
+   "at": [
+    -75.19944,
+    39.99198
+   ]
+  },
+  {
+   "name": "Cresson & Levering and 2 more nearby",
+   "at": [
+    -75.22445,
+    40.02651
+   ]
+  },
+  {
+   "name": "12th & Cambria and 2 more nearby",
+   "at": [
+    -75.14991,
+    39.99655
+   ]
+  },
+  {
+   "name": "12th & Normandy and 2 more nearby",
+   "at": [
+    -75.17187,
+    39.89322
+   ]
+  },
+  {
+   "name": "18th & Fernon, Aquinas Center and 2 more nearby",
+   "at": [
+    -75.17474,
+    39.93082
+   ]
+  },
+  {
+   "name": "Pencoyd Bridge and 2 more nearby",
+   "at": [
+    -75.21241,
+    40.0163
+   ]
+  },
+  {
+   "name": "Broad & Erie and 2 more nearby",
+   "at": [
+    -75.15198,
+    40.00924
+   ]
+  },
+  {
+   "name": "58th & Kingsessing and 2 more nearby",
+   "at": [
+    -75.22764,
+    39.93448
+   ]
+  },
+  {
+   "name": "Aramingo & Huntingdon, Aramingo Square and 2 more nearby",
+   "at": [
+    -75.11844,
+    39.97961
+   ]
+  },
+  {
+   "name": "Germantown Station and 2 more nearby",
+   "at": [
+    -75.17229,
+    40.03807
+   ]
+  },
+  {
+   "name": "Wayne Junction and 2 more nearby",
+   "at": [
+    -75.15927,
+    40.02282
+   ]
+  },
+  {
+   "name": "33rd & Reservoir and 1 more nearby",
+   "at": [
+    -75.18866,
+    39.98203
+   ]
+  },
+  {
+   "name": "8th & Mifflin, Bok Building and 1 more nearby",
+   "at": [
+    -75.15954,
+    39.92545
+   ]
+  },
+  {
+   "name": "50th & Haverford and 1 more nearby",
+   "at": [
+    -75.22048,
+    39.96405
+   ]
+  },
+  {
+   "name": "22nd & Sedgley and 1 more nearby",
+   "at": [
+    -75.1681,
+    39.99301
+   ]
+  },
+  {
+   "name": "27th & Clearfield and 1 more nearby",
+   "at": [
+    -75.174,
+    40.0028
+   ]
+  },
+  {
+   "name": "56th & Chestnut and 1 more nearby",
+   "at": [
+    -75.23354,
+    39.95961
+   ]
+  },
+  {
+   "name": "54th & City Ave and 1 more nearby",
+   "at": [
+    -75.23482,
+    39.99667
+   ]
+  },
+  {
+   "name": "57th & Westminster and 1 more nearby",
+   "at": [
+    -75.23359,
+    39.96693
+   ]
+  },
+  {
+   "name": "57th & Diamond and 1 more nearby",
+   "at": [
+    -75.23722,
+    39.98707
+   ]
+  },
+  {
+   "name": "Allegheny & Richmond and 1 more nearby",
+   "at": [
+    -75.10121,
+    39.98287
+   ]
+  },
+  {
+   "name": "70th & Elmwood and 1 more nearby",
+   "at": [
+    -75.23722,
+    39.91751
+   ]
+  },
+  {
+   "name": "3rd & Lehigh and 1 more nearby",
+   "at": [
+    -75.13719,
+    39.99155
+   ]
+  },
+  {
+   "name": "Foglietta Plaza",
+   "at": [
+    -75.1425,
+    39.94509
+   ]
+  },
+  {
+   "name": "Parkside & Belmont, Case Building",
+   "at": [
+    -75.21323,
+    39.97779
+   ]
+  },
+  {
+   "name": "48th & Spruce",
+   "at": [
+    -75.21825,
+    39.95373
+   ]
+  },
+  {
+   "name": "Philadelphia Zoo",
+   "at": [
+    -75.19781,
+    39.97472
+   ]
+  },
+  {
+   "name": "ParkWest Town Center",
+   "at": [
+    -75.22399,
+    39.97841
+   ]
+  },
+  {
+   "name": "11th & Market",
+   "at": [
+    -75.15888,
+    39.95169
+   ]
+  },
+  {
+   "name": "17th & Green",
+   "at": [
+    -75.16582,
+    39.96437
+   ]
+  },
+  {
+   "name": "20th & Berks",
+   "at": [
+    -75.16738,
+    39.98306
+   ]
+  },
+  {
+   "name": "Lindbergh & Wheeler",
+   "at": [
+    -75.2162,
+    39.9323
+   ]
+  },
+  {
+   "name": "Penn Treaty Park",
+   "at": [
+    -75.12964,
+    39.96672
+   ]
+  },
+  {
+   "name": "Main & Shurs",
+   "at": [
+    -75.218,
+    40.02237
+   ]
+  },
+  {
+   "name": "10th & Packer",
+   "at": [
+    -75.16588,
+    39.9104
+   ]
+  },
+  {
+   "name": "4th & Oregon",
+   "at": [
+    -75.15474,
+    39.91551
+   ]
+  },
+  {
+   "name": "Wynnefield Station",
+   "at": [
+    -75.22528,
+    39.99153
+   ]
+  },
+  {
+   "name": "57th & Master",
+   "at": [
+    -75.23491,
+    39.97347
+   ]
+  },
+  {
+   "name": "47th & Lancaster",
+   "at": [
+    -75.21596,
+    39.97115
+   ]
+  },
+  {
+   "name": "Ridge & Pensdale, Kendrick Recreation Center",
+   "at": [
+    -75.21106,
+    40.02826
+   ]
+  },
+  {
+   "name": "62nd & Market",
+   "at": [
+    -75.24522,
+    39.96239
+   ]
+  },
+  {
+   "name": "Schuylkill & Wharton",
+   "at": [
+    -75.20336,
+    39.93931
+   ]
+  },
+  {
+   "name": "Lehigh & B, Temple Episcopal Hospital",
+   "at": [
+    -75.12759,
+    39.99033
+   ]
+  },
+  {
+   "name": "Kensington & F",
+   "at": [
+    -75.11791,
+    39.99426
+   ]
+  },
+  {
+   "name": "23rd & Venango",
+   "at": [
+    -75.16596,
+    40.00959
+   ]
+  },
+  {
+   "name": "Overbrook Station",
+   "at": [
+    -75.249,
+    39.9906
+   ]
+  },
+  {
+   "name": "53rd & Morse",
+   "at": [
+    -75.2287,
+    39.98525
+   ]
+  },
+  {
+   "name": "63rd & Buist",
+   "at": [
+    -75.22694,
+    39.92232
+   ]
+  },
+  {
+   "name": "65th & Woodland",
+   "at": [
+    -75.23422,
+    39.92535
+   ]
+  },
+  {
+   "name": "Cobbs Creek & Webster",
+   "at": [
+    -75.24945,
+    39.9508
+   ]
+  },
+  {
+   "name": "Queen Lane Station",
+   "at": [
+    -75.17759,
+    40.02343
+   ]
+  },
+  {
+   "name": "School House & Cherry",
+   "at": [
+    -75.18873,
+    40.02297
+   ]
+  }
+ ]
+}

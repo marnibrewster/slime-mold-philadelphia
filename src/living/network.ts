@@ -143,7 +143,7 @@ export function createNetwork() {
 
   const push = new Float64Array(cornerCount);
   const network = {
-    memory: 0.12, // how quickly tubes change
+    memory: 0.12, // how quickly tubes change; slower with a lot of food, so every food's turn still counts
     sharpness: 0.6, // higher: fewer, thicker tubes
     thinnest: 0.0003, // no tube disappears completely, so a street can come back
 
@@ -152,6 +152,8 @@ export function createNetwork() {
       updateGroups();
       const size = new Map<number, number>();
       for (const g of group) size.set(g, (size.get(g) ?? 0) + 1);
+      // Food that was already there keeps its pressures: a far better first guess than zero.
+      const known = new Map(foods.map((food) => [food.corner, food.pressure]));
       foods = places.map((place) => {
         let best = 0;
         let bestDistance = Infinity;
@@ -160,7 +162,9 @@ export function createNetwork() {
           const distance = Math.hypot(c.x - place.x, c.y - place.y);
           if (distance < bestDistance) [best, bestDistance] = [i, distance];
         });
-        return { corner: best, pressure: new Float64Array(cornerCount) };
+        const pressure = known.get(best) ?? new Float64Array(cornerCount);
+        known.delete(best); // two foods on one corner each need their own
+        return { corner: best, pressure };
       });
     },
 
@@ -168,9 +172,16 @@ export function createNetwork() {
       strength.fill(0.0005);
     },
 
+    foodCount: () => foods.length,
+
     /** One food's turn to push. Returns how many rounds the solver took. */
     step() {
-      if (foods.length < 2) return 0;
+      const memory = Math.min(network.memory, 4 / foods.length);
+      if (foods.length < 2) {
+        // Nothing to connect, so it all withers.
+        for (let e = 0; e < blockCount; e++) strength[e] *= 1 - network.memory;
+        return 0;
+      }
       const source = foods[turn++ % foods.length];
       const others = foods.filter((f) => f.corner !== source.corner && group[f.corner] === group[source.corner]);
       if (others.length === 0) return 0;
@@ -184,7 +195,7 @@ export function createNetwork() {
       const rounds = solve(source.pressure, push);
       for (let e = 0; e < blockCount; e++) {
         const flow = conductance[e] * (source.pressure[from[e]] - source.pressure[to[e]]);
-        strength[e] += (flow * flow - strength[e]) * network.memory;
+        strength[e] += (flow * flow - strength[e]) * memory;
       }
       return rounds;
     },
@@ -192,6 +203,7 @@ export function createNetwork() {
     /** Each bridge's share of all the flow over the river, adding up to 1. */
     bridgeShares() {
       const flow = bridges.map(() => 0);
+      if (foods.length < 2) return flow; // nothing to connect
       for (let e = 0; e < blockCount; e++) {
         const n = blocks[e].bridge;
         // A bridge can be several blocks end to end, so take the busiest, not the sum.

@@ -13,6 +13,7 @@ export type ToNetwork = {
 };
 export type FromNetwork =
   | { cells: Uint8Array<ArrayBuffer>; streetCells: Uint32Array<ArrayBuffer> } // once, when the map is ready
+  | { ghost: Uint8Array<ArrayBuffer> | null } // the network as it was before the last change
   | { smell: Uint8Array<ArrayBuffer>; shares: number[]; steps: number; settled: boolean };
 
 const post = postMessage as (message: FromNetwork, transfer: Transferable[]) => void;
@@ -33,16 +34,23 @@ let ready = false;
 let paused = false;
 let steps = 0;
 let sinceChange = 0;
-const enough = 3000; // steps after a change; by then it has settled, and everything can rest
+// Steps after a change; by then it has settled, and everything can rest. More food takes longer.
+const enough = () => Math.max(3000, network.foodCount() * 60);
 
 function send() {
   if (!ready) return;
   const smell = network.paint();
-  post({ smell, shares: network.bridgeShares(), steps, settled: sinceChange >= enough }, [smell.buffer]);
+  post({ smell, shares: network.bridgeShares(), steps, settled: sinceChange >= enough() }, [smell.buffer]);
 }
 
 addEventListener('message', ({ data }: MessageEvent<ToNetwork>) => {
   if (data.open && data.foods) {
+    // Keep the old network to compare with, unless it had barely started: several quick
+    // changes in a row should all be compared with what was there before the first.
+    if (ready && sinceChange > 60) {
+      const ghost = network.paint();
+      post({ ghost }, [ghost.buffer]);
+    }
     network.setMap(data.open, data.foods);
     ready = true;
   }
@@ -52,6 +60,7 @@ addEventListener('message', ({ data }: MessageEvent<ToNetwork>) => {
   if (data.restart) {
     network.restart();
     steps = 0;
+    post({ ghost: null }, []);
   }
   send();
 });
@@ -59,7 +68,7 @@ addEventListener('message', ({ data }: MessageEvent<ToNetwork>) => {
 const stepsPerUpdate = 10;
 const updateEvery = 160; // milliseconds: slow enough to watch it grow
 setInterval(() => {
-  if (paused || !ready || sinceChange >= enough) return;
+  if (paused || !ready || sinceChange >= enough()) return;
   // The first steps take longest, so show what there is when time runs out.
   const start = performance.now();
   for (let i = 0; i < stepsPerUpdate && performance.now() - start < updateEvery; i++) {
